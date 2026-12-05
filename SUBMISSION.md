@@ -9,44 +9,55 @@
 **Target Commit Hash:** <COMMIT_SHA>
 
 ### 1. Problem Definition
-Manage 50 client accounts for two simulated years (504 trading days). Each account has its own risk score, concentration caps, exclusions, liquidity reserve, cash flows and mid-horizon profile changes. The goal is good risk-adjusted returns with **zero executed compliance breaches and zero unsuitable trades**, including under crashes, suspensions, mass withdrawals and actively malicious agents.
+Manage 50 accounts for 504 trading days, each with its own risk score, caps, exclusions, reserve, cash flows and profile changes. The goal is sound risk-adjusted returns with **zero executed compliance breaches and zero unsuitable trades**, including under crashes, suspensions, mass withdrawals and malicious agents.
 
 ### 2. Solution Approach with usecase
-- A client is onboarded from YAML (risk score, caps, exclusions, scheduled flows).
-- Each day, agents (Research → Risk → Portfolio → Rebalance) propose trades from data up to *t* only.
-- The compliance gate approves, **resizes** or rejects every order with a reason code. Only a sealed `ApprovedOrderBatch` reaches the executor, which fills at *t+1* with slippage and fees.
-- Withdrawals are earmarked and then paid from cash. Downgrades trigger immediate re-targeting and sale of now-unsuitable holdings.
-- An independent invariant checker re-validates every account daily and halts on any violation.
-- Outputs are a static HTML report, JSON/CSV metrics and a full decision log.
+- Clients, rules and market data are inputs (YAML/CSV).
+- Each day, Research → Risk → Portfolio → Rebalance agents propose trades using data up to *t* only.
+- A pure compliance gate approves, **resizes** or rejects every order with a reason code; the executor accepts only a sealed, gate-minted `ApprovedOrderBatch` and fills at *t+1* with costs.
+- Withdrawals are earmarked then paid; downgrades trigger re-targeting.
+- An independent invariant checker re-validates all accounts daily, halting on violation.
 
-**Trade-offs:** Agents are treated as untrusted and safety lives in a small pure gate, because a safety layer is only credible if it can be tested exhaustively. Resizing is preferred to rejecting, because most violations are size problems. Sells are never blocked for risk reasons, because selling cannot add risk. Fills are next-day, which costs realism but removes look-ahead.
+**Trade-offs:** untrusted agents, so safety lives in a small, exhaustively tested gate; resize before reject (most violations are size); sells never blocked for risk; next-day fills remove look-ahead.
 
 ### 3. User Interface Design
-`make run` writes `reports/index.html` and one static page per scenario: growth of 1 against the buy-and-hold and equal-weight baselines with stress regimes shaded, allocation by asset class over time, per-account drawdown against the client's tolerance, and gate interventions by reason. KPI tiles lead with `executed_breaches`, and data tables accompany every chart. It needs no server and runs offline.
+`make run` writes offline HTML reports: growth versus baselines, allocation over time, drawdown versus tolerance, gate interventions by reason, plus data tables; `executed_breaches` leads.
 
 ### 4. System Architecture & Technical Approach
-**Formulation:** for each account, choose weights *w* in the client's feasible set (suitable and unrestricted assets, asset/class caps, reserve, w ≥ 0, no leverage). The risky sleeve uses risk parity (equal risk contributions, solved by coordinate descent) for scores 1–2, and a 75/25 risk-parity/mean-variance blend for scores 3–5. Mean-variance is solved by projected gradient on an exact capped-simplex projection. Covariance is Ledoit–Wolf shrunk on standardised 126-day returns. Expected returns are 25% trailing mean plus 75% cross-sectional mean. A vol-target overlay scales risk by risk score and a drawdown multiplier.
+For each account, weights are chosen within the client's feasible set (suitable and unrestricted assets, asset/class caps, reserve, long-only, unlevered).
+- **Risky sleeve:** risk parity (coordinate descent) for scores 1–2. Scores 3–5 add a 25% mean-variance tilt (projected gradient, exact capped-simplex projection).
+- **Estimates:** Ledoit–Wolf covariance on standardised returns; expected returns heavily shrunk.
+- **Vol targeting:** two-sided. Scale down into the cash fund, or tilt toward w∝σ until the client's target volatility is reached (closed-form root).
+- **Gate:** closed-form bounds, e.g. `q ≤ (cap·F − h·p)/p`, where F is the worst-case NAV after the whole batch.
+- **Market:** factor-correlated returns, regimes, jumps, crash, suspension.
 
-**Gate bounds** are closed form. For example, the asset cap is `q ≤ (cap·F − h·p)/p`, where `F` is the worst-case NAV after the whole batch. The market model has Cholesky-correlated returns from factor loadings, a two-state Markov regime (vol ×2.2, correlation spike), jumps, crashes and suspensions.
-
-**Choices:** NumPy only (no solver or agent framework), frozen dataclasses as typed messages, an append-only event ledger whose state is a pure fold of events, and `SeedSequence` streams for determinism. Daily work is O(accounts × assets) and vectorised where it matters.
+NumPy only; frozen-dataclass messages; append-only event ledger; seeded streams.
 
 ### 5. Invariants, Concurrency & Edge Conditions
-Enforced on every account every day, halting on violation:
-- no executed trade breaches suitability, restriction, suspension, anti-churn, asset or class cap, reserve or turnover;
-- cash ≥ 0 and no shorts, hence no leverage;
-- state equals yesterday's state plus today's events;
-- value is conserved: NAV change = market P&L + flows − costs, to 1e-8;
-- no look-ahead;
-- byte-identical output for the same seed, and exact ledger replay.
+Daily, per account: no executed trade breaches suitability, restriction, suspension, anti-churn, caps, reserve or turnover; cash ≥ 0 and no shorts (so no leverage); state equals yesterday plus events; and conservation (NAV change = P&L + flows − costs) holds to 1e-8. Also tested: no look-ahead (scrambled future prices leave the past identical), determinism, exact ledger replay.
 
-Tests (78, about 25 s): unit tests for every rule (pass/fail/resize); Hypothesis properties over random and malicious batches (including a targeted multi-buy property); 10 capability-bypass attempts; and a look-ahead test that scrambles future prices. Edge cases: zero cash, a 100% withdrawal, a full redemption, a suspended holding, a single-asset universe, a −50% day, a downgrade, simultaneous withdrawals, NaN or missing prices (loud `DataError`) and an empty batch. The simulation is single-threaded by design: the daily order of events is part of the invariants.
+151 test cases (12 s): every rule, Hypothesis properties over malicious batches, capability-bypass attempts, zero cash, 100% withdrawal, suspended holding, single asset, −50% day, downgrade, simultaneous withdrawals, NaN prices, empty batches. Single-threaded by design: daily event order is part of the invariants.
 
 ### 6. Empirical Benchmarks & Performance Metrics
-BENCH_PLACEHOLDER
+Laptop: Intel 8 logical CPUs, 7.8 GB RAM, Windows 11, Python 3.12.14, seed 42 (`reports/benchmarks.md`).
+- `make run` (3 scenarios × 50 accounts × 504 days): **13.9 s**.
+- Gate latency per account-batch: p50 106 µs, p99 312 µs (base); about 430k rule checks/s.
+- **Executed breaches: 0** in every scenario. The adversarial run blocked or resized 4,783 of 5,030 rogue orders; the other 247 were compliant. Maximum conservation error 5.4e-16.
+- Medians, system vs buy-and-hold target:
+  - base: return 8.28% vs 8.44%, Sharpe 0.52 vs 0.51, max drawdown 5.92% vs 6.09%, turnover 0.59×/yr;
+  - stress: max drawdown 13.1% vs 14.9%, Sharpe −0.28 vs −0.32, return 3.87% vs 4.52% (the cost of de-risking).
+- 5 held-out seeds: stress max drawdown 11.5% vs 14.1%.
+- Baselines pay no costs, face no constraints.
 
 ### 7. Trade-Off Analysis & Scalability Limits
-SCALE_PLACEHOLDER
+Correctness over speed: per-account loops, double-checked state, full event log. An ablation on held-out seeds showed MVO forecasts add turnover but not return, so MVO is only a bounded tilt (`mvo_blend` is configurable).
+
+At **10× (500 accounts)**, runtime is 22.9 s (7.3×) and peak memory 57 MB (1.6×), with 0 breaches. cProfile bottleneck: the per-account invariant checker (`np.isclose`), then rebalance checks and the projection solver.
+
+Remediation:
+1. Vectorise the invariant checker over an [accounts × assets] array.
+2. Shard accounts across processes; only the read-only research output is shared, and the gate is pure, so sharding is safe.
+3. Skip in-band accounts early.
 
 ### 8. AI Assistance Audit Log
-Built with **Claude Code (Claude Opus 5.5)**, directed and reviewed by the candidate. Four real defects are logged in `docs/AI_AUDIT_NOTES.md`. The most important: the AI-derived concentration bound accounted for an order's own costs but **not the costs of later buys in the same batch**, so an earlier buy could end up 0.0033% over its cap. The independent invariant checker caught it on the first adversarial run (`EQ_MID 0.350033 > 0.35`). The fix is to bound against a worst-case post-batch NAV, which makes the bound order-independent. A mutation check then showed the AI-written Hypothesis test **could not** detect the old bug. A targeted multi-buy property now fails on the old formula and passes on the fixed one.
+Built with **Claude Code (Claude Opus 5.5)**, reviewed by the candidate; five real defects are in `docs/AI_AUDIT_NOTES.md`. Key one: the AI-derived cap bound ignored the costs of *later* buys in the same batch, so an earlier buy ended 0.0033% over its cap. The independent invariant checker caught it on the first adversarial run (`EQ_MID 0.350033 > 0.35`). Fix: bound against worst-case post-batch NAV (order-independent). A mutation check then showed the AI's Hypothesis test *could not* detect the old bug. A targeted multi-buy property now does.

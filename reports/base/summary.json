@@ -1,0 +1,133 @@
+{
+  "accounts": 50,
+  "agents": {
+    "decisions": 24902,
+    "target_recomputations": 1196
+  },
+  "book": {
+    "aum_end": 368572939.1270416,
+    "aum_start": 296986766.03000003,
+    "contributions": 334988028.20000005,
+    "total_costs": 378152.224368306,
+    "total_traded": 378222966.98244303,
+    "twr_total_return": 0.1857147665,
+    "withdrawals": 24186605.50810902
+  },
+  "config_sha256": "56a3dcc87b22f595ce9a9af2d34d791efa9a10d89179c734c9c96ff7035ee561",
+  "executed_breaches": 0,
+  "first_date": "2023-12-20",
+  "gate": {
+    "by_reason": {
+      "LIQUIDITY_RESERVE": 7,
+      "OK": 1731
+    },
+    "by_status": {
+      "APPROVED": 1731,
+      "REJECTED": 1,
+      "RESIZED": 6
+    },
+    "orders_evaluated": 1738,
+    "proposals": 328,
+    "rogue_by_reason": {},
+    "rogue_orders": {},
+    "rule_checks": 16536
+  },
+  "invariants": {
+    "account_days_checked": 25200,
+    "fills_checked": 1737,
+    "max_conservation_rel_error": 0.0,
+    "min_cash": 0.0,
+    "passive_cap_drift_account_days": 51,
+    "unsuitable_holding_account_days": 2
+  },
+  "last_date": "2025-11-24",
+  "performance_across_accounts": {
+    "bh_ann_return": {
+      "mean": 0.0929279973,
+      "median": 0.0844132034,
+      "p10": 0.0581417997,
+      "p90": 0.1363130857
+    },
+    "bh_ann_vol": {
+      "mean": 0.059905174,
+      "median": 0.0488592461,
+      "p10": 0.0075243693,
+      "p90": 0.1191617191
+    },
+    "bh_max_drawdown": {
+      "mean": 0.0727254388,
+      "median": 0.0608987014,
+      "p10": 0.0030751272,
+      "p90": 0.166575887
+    },
+    "bh_sharpe": {
+      "mean": -0.0158193652,
+      "median": 0.5060976265,
+      "p10": -0.4586537699,
+      "p90": 0.7730057478
+    },
+    "ew_ann_return": {
+      "mean": 0.0898585549,
+      "median": 0.0833368105,
+      "p10": 0.0631931125,
+      "p90": 0.1146577192
+    },
+    "ew_ann_vol": {
+      "mean": 0.039223546,
+      "median": 0.036763898,
+      "p10": 0.0079159398,
+      "p90": 0.0700166486
+    },
+    "ew_max_drawdown": {
+      "mean": 0.0350404636,
+      "median": 0.0237964341,
+      "p10": 0.0031987608,
+      "p90": 0.0780633145
+    },
+    "ew_sharpe": {
+      "mean": 0.5727295761,
+      "median": 0.6533526547,
+      "p10": 0.1661788333,
+      "p90": 0.8868702143
+    },
+    "sys_ann_return": {
+      "mean": 0.0924965329,
+      "median": 0.0828217258,
+      "p10": 0.0555083196,
+      "p90": 0.1374029135
+    },
+    "sys_ann_vol": {
+      "mean": 0.0577284664,
+      "median": 0.0488944395,
+      "p10": 0.0072467424,
+      "p90": 0.1135444926
+    },
+    "sys_max_drawdown": {
+      "mean": 0.06933388,
+      "median": 0.0592230044,
+      "p10": 0.0029492954,
+      "p90": 0.1491283316
+    },
+    "sys_sharpe": {
+      "mean": -0.1139502818,
+      "median": 0.5191804987,
+      "p10": -0.8196730287,
+      "p90": 0.7621639648
+    },
+    "tracking_error": {
+      "mean": 0.0059887344,
+      "median": 0.004636757,
+      "p10": 0.0006412188,
+      "p90": 0.0112879272
+    },
+    "turnover_ann": {
+      "mean": 0.6309890465,
+      "median": 0.5913731102,
+      "p10": 0.4501824698,
+      "p90": 0.873232063
+    }
+  },
+  "scenario": "base",
+  "seed": 42,
+  "simulated_days": 504
+}

@@ -6,7 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/akkiyolo/yubi-challenge-akshat-shukla
 
-**Target Commit Hash:** 73fcf4ec366cb3da401135875058f9787e0d5900
+**Target Commit Hash:** 7ab79150f8cc530a423d78b971528f3a1cee5766
 
 ### 1. Problem Definition
 Manage 50 accounts for 504 trading days, each with its own risk score, caps, exclusions, reserve, cash flows and profile changes. The goal is sound risk-adjusted returns with **zero executed compliance breaches and zero unsuitable trades**, including under crashes, suspensions, mass withdrawals and malicious agents.

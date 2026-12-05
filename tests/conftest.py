@@ -122,3 +122,12 @@ def post_trade(
             h[i] -= o.quantity
             cash += o.quantity * unit
     return cash, h
+
+
+def run_small(
+    cfg: AppConfig, scenario: str = "base", seed: int = 7, accounts: int = 12, days: int = 120
+):  # type: ignore[no-untyped-def]
+    """A short full simulation (fast enough for unit-test suites)."""
+    from src.simulation.runner import RunSpec, run
+
+    return run(small_cfg(cfg, days=days), RunSpec(seed=seed, scenario=scenario, accounts=accounts))

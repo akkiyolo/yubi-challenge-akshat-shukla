@@ -18,6 +18,7 @@ Problems raise DataError naming the file and line. Nothing is forward-filled sil
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import math
 from pathlib import Path
 
@@ -63,6 +64,10 @@ def load_prices(path: str | Path, meta_path: str | Path | None, warmup: int) -> 
         has_tradable = "tradable" in reader.fieldnames
         for line, row in enumerate(reader, start=2):
             key = (row["date"].strip(), row["asset_id"].strip())
+            try:
+                dt.date.fromisoformat(key[0])
+            except ValueError as exc:
+                raise DataError(f"{p}:{line}: date {key[0]!r} is not ISO YYYY-MM-DD") from exc
             if key in cells:
                 raise DataError(f"{p}:{line}: duplicate row for {key}")
             raw = (row["price"] or "").strip()
@@ -82,7 +87,7 @@ def load_prices(path: str | Path, meta_path: str | Path | None, warmup: int) -> 
     if not cells:
         raise DataError(f"{p}: no rows")
     dates = sorted({d for d, _ in cells})
-    ids = sorted({a for _, a in cells})
+    ids = list(dict.fromkeys(a for _, a in cells))  # first-appearance order
     prices = np.empty((len(dates), len(ids)))
     tradable_m = np.ones((len(dates), len(ids)), dtype=bool)
     for i, d in enumerate(dates):

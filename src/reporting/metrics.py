@@ -47,8 +47,11 @@ def drifting_returns(weights: FloatArray, gross: FloatArray) -> FloatArray:
 
 
 def rebalanced_returns(weights: FloatArray, gross: FloatArray, every: int) -> FloatArray:
-    value = weights.copy()
+    """Periodically rebalanced returns, fully invested. No allowed asset -> all cash -> 0."""
     out = np.zeros(gross.shape[0])
+    if float(weights.sum()) <= 0:
+        return out
+    value = weights.copy()
     for t in range(gross.shape[0]):
         if t % every == 0:
             value = weights * value.sum() if value.sum() > 0 else weights.copy()

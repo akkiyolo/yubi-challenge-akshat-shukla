@@ -53,3 +53,33 @@ real defects in AI-generated code, recorded as they were found. None are invente
   with the falsifying example `4922.48 <= 0.5 * 9694.67`. Against the real gate it
   passes 400 examples. The broad test is kept for malformed and malicious input coverage.
 - **Commit:** "Add gate, capability and property tests" (this commit series).
+
+---
+
+## 3. Price loader silently reordered the asset universe
+
+- **What was wrong:** `load_prices` built the asset list with `sorted(...)`, so an external
+  CSV's assets came back in alphabetical order, not file order. That's not a numerical
+  error in itself, but it was a silent change to the input. Any column-indexed comparison
+  with the source (or with a metadata order a user relies on) would be wrong.
+- **How it was found:** `test_csv_roundtrip` (write the synthetic market to CSV, load it
+  back, compare) failed on `np.array_equal(back.prices, m.prices)`.
+- **Fix:** keep first-appearance order (`dict.fromkeys`). Dates are still sorted, but are
+  now validated as ISO `YYYY-MM-DD` first, so sorting strings is guaranteed to be
+  chronological (a non-ISO date raises `DataError` with file:line).
+- **Commit:** "Add market, ledger, invariant, scenario and edge-case tests".
+
+---
+
+## 4. Equal-weight baseline divided 0/0 for a client with no eligible assets
+
+- **What was wrong:** `rebalanced_returns` assumed at least one allowed asset. With an
+  external two-asset universe, a client whose profile allows neither asset gets all-zero
+  weights, and the baseline computed `0/0`.
+- **How it was found:** `test_cli_external_prices_and_bad_data_exit_code`. The CLI runs with
+  `np.seterr(all="raise")` precisely so that NaNs crash instead of spreading, and the run
+  failed with `FloatingPointError: invalid value encountered in scalar divide`.
+  Without that setting it would have silently written NaN metrics into the report.
+- **Fix:** no allowed asset means the baseline holds all cash, so its returns are 0 (an
+  explicit guard), and the docstring states it.
+- **Commit:** "Add market, ledger, invariant, scenario and edge-case tests".

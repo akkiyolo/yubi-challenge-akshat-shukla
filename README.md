@@ -23,7 +23,11 @@ docker build -t yubi-apms .
 docker run --rm --network none -v "$PWD/reports:/app/reports" yubi-apms
 ```
 
-Typical runtime: about 15 s for all three scenarios on a laptop (see `reports/benchmarks.md`).
+Typical runtime: about 9 s for all three scenarios on a laptop (see `reports/benchmarks.md`).
+
+CI (`.github/workflows/ci.yml`) runs lint, types and tests on Linux, re-runs all scenarios and
+fails if the committed `summary.json` files differ by a single byte, then builds the Docker
+image and runs it with `--network none`.
 Outputs:
 
 | file | content |
@@ -42,7 +46,7 @@ Exit codes: `0` success, `2` invariant violation (run halted, precise message on
 
 ```bash
 make test                  # 151 pytest + Hypothesis cases with coverage (~25 s; 99% on compliance/ledger/invariants)
-make check                 # ruff + ruff format --check + mypy --strict (compliance, ledger) + tests
+make check                 # ruff + ruff format --check + mypy --strict (compliance, ledger) + tests (also run by CI)
 make bench                 # reports/benchmarks.md: latency, throughput, baselines, robustness, 10x scaling, cProfile
 make run-base | run-stress | run-adversarial
 make run-csv               # same engine on an external price CSV (data/sample/prices.csv)
@@ -128,10 +132,12 @@ Each bound is a closed form; the derivations are in `src/compliance/rules.py`.
 - **ResearchAgent:** trailing 126-day returns; Ledoit–Wolf shrinkage of the correlation
   matrix toward identity (variances preserved); expected returns are 25% trailing mean
   plus 75% cross-sectional mean.
-- **PortfolioAgent:** builds the universe the client may hold, then sets risky-sleeve weights:
-  risk parity for risk scores 1–2, and a 75/25 risk-parity/mean-variance blend for 3–5
-  (the ablation is in `reports/benchmarks.md`). A volatility-target overlay (by risk score ×
-  RiskAgent multiplier) puts the rest in the cash fund. Caps are enforced at 95% by water-filling.
+- **PortfolioAgent:** builds the universe the client may hold, then sets risky-sleeve weights
+  by risk parity (`mvo_blend` can mix in mean-variance; the default 0 was chosen by the held-out
+  ablation in `reports/benchmarks.md`). **Two-sided volatility targeting** to the client's target
+  (by risk score × RiskAgent multiplier): above target, scale down into the cash fund; below
+  target, tilt toward w ∝ σ until the target is met (closed-form root, no return forecasts).
+  Caps are enforced at 95% by water-filling; weight trimmed by caps goes to the cash fund.
 - **RiskAgent:** drawdown of the TWR index against a rolling peak, with mild/severe de-risk
   levels and hysteresis.
 - **RebalanceAgent:** trades only outside a 4% drift band (or when forced: a new profile,

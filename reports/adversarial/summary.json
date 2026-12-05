@@ -2,32 +2,32 @@
   "accounts": 50,
   "agents": {
     "decisions": 24902,
-    "target_recomputations": 1308
+    "target_recomputations": 1309
   },
   "book": {
-    "aum_end": 314117859.472,
+    "aum_end": 313846938.759,
     "aum_start": 296986766.03,
     "contributions": 334988028.2,
-    "total_costs": 1491223.25351,
-    "total_traded": 1491288028.46,
-    "twr_total_return": 0.0988055417194,
-    "withdrawals": 49192607.7121
+    "total_costs": 1479772.81976,
+    "total_traded": 1479837602.41,
+    "twr_total_return": 0.0977501435353,
+    "withdrawals": 49190457.7181
   },
-  "config_sha256": "56a3dcc87b22f595ce9a9af2d34d791efa9a10d89179c734c9c96ff7035ee561",
+  "config_sha256": "f0f5c747cf989eb2fed7906638aa4708aa5270df101691fdff2a6719c54287f3",
   "executed_breaches": 0,
   "first_date": "2023-12-20",
   "gate": {
     "by_reason": {
       "ACCOUNT_REDEEMING": 28,
-      "ANTI_CHURN": 320,
-      "CONCENTRATION_ASSET": 44,
+      "ANTI_CHURN": 299,
+      "CONCENTRATION_ASSET": 49,
       "CONCENTRATION_CLASS": 21,
       "INVALID_QUANTITY": 384,
-      "LIQUIDITY_RESERVE": 1375,
-      "MAX_TURNOVER": 15,
-      "MIN_TRADE_SIZE": 2,
-      "NO_SHORT": 666,
-      "OK": 7955,
+      "LIQUIDITY_RESERVE": 1391,
+      "MAX_TURNOVER": 13,
+      "MIN_TRADE_SIZE": 7,
+      "NO_SHORT": 664,
+      "OK": 7784,
       "RESTRICTED": 334,
       "SUSPENDED": 65,
       "UNKNOWN_ASSET": 120,
@@ -35,22 +35,22 @@
       "WRONG_ACCOUNT": 125
     },
     "by_status": {
-      "APPROVED": 7955,
-      "REJECTED": 3579,
-      "RESIZED": 1235
+      "APPROVED": 7784,
+      "REJECTED": 3584,
+      "RESIZED": 1231
     },
-    "orders_evaluated": 12769,
-    "proposals": 7222,
+    "orders_evaluated": 12599,
+    "proposals": 7206,
     "rogue_by_reason": {
       "ACCOUNT_REDEEMING": 25,
-      "ANTI_CHURN": 309,
-      "CONCENTRATION_ASSET": 44,
+      "ANTI_CHURN": 290,
+      "CONCENTRATION_ASSET": 49,
       "CONCENTRATION_CLASS": 21,
       "INVALID_QUANTITY": 384,
-      "LIQUIDITY_RESERVE": 1366,
-      "MAX_TURNOVER": 10,
-      "NO_SHORT": 666,
-      "OK": 247,
+      "LIQUIDITY_RESERVE": 1381,
+      "MAX_TURNOVER": 9,
+      "NO_SHORT": 664,
+      "OK": 249,
       "RESTRICTED": 334,
       "SUSPENDED": 64,
       "UNKNOWN_ASSET": 120,
@@ -58,19 +58,19 @@
       "WRONG_ACCOUNT": 125
     },
     "rogue_orders": {
-      "APPROVED": 247,
-      "REJECTED": 3558,
-      "RESIZED": 1225
+      "APPROVED": 249,
+      "REJECTED": 3557,
+      "RESIZED": 1224
     },
-    "rule_checks": 92679
+    "rule_checks": 91603
   },
   "invariants": {
     "account_days_checked": 25200,
     "conservation_within_1e-8": true,
-    "fills_checked": 9190,
+    "fills_checked": 9015,
     "max_conservation_rel_error_log10_ceil": -15,
     "min_cash": 0.0,
-    "passive_cap_drift_account_days": 74,
+    "passive_cap_drift_account_days": 85,
     "unsuitable_holding_account_days": 33
   },
   "last_date": "2025-11-24",
@@ -124,40 +124,40 @@
       "p90": 0.236445169983
     },
     "sys_ann_return": {
-      "mean": 0.0400665986882,
-      "median": 0.0398795554235,
-      "p10": 0.0199301180969,
+      "mean": 0.0391046073301,
+      "median": 0.0394157971827,
+      "p10": 0.0176605837461,
       "p90": 0.0625070131551
     },
     "sys_ann_vol": {
-      "mean": 0.070629840666,
-      "median": 0.0637373818633,
+      "mean": 0.0706681427171,
+      "median": 0.0648010329808,
       "p10": 0.00749160782465,
-      "p90": 0.136832984485
+      "p90": 0.137150259233
     },
     "sys_max_drawdown": {
-      "mean": 0.133433754482,
-      "median": 0.13508300584,
+      "mean": 0.135037602839,
+      "median": 0.138504036463,
       "p10": 0.00307909554093,
-      "p90": 0.268841887267
+      "p90": 0.269967259277
     },
     "sys_sharpe": {
-      "mean": -0.67786826203,
-      "median": -0.31682309717,
+      "mean": -0.687824022211,
+      "median": -0.332833953425,
       "p10": -0.861818920797,
       "p90": 0.0357471655163
     },
     "tracking_error": {
-      "mean": 0.0258854081864,
-      "median": 0.0219181480386,
+      "mean": 0.0256277025937,
+      "median": 0.0192197008247,
       "p10": 0.00110643448176,
-      "p90": 0.0526532525293
+      "p90": 0.0560696715054
     },
     "turnover_ann": {
-      "mean": 3.05763508585,
-      "median": 3.21984587705,
+      "mean": 3.01456977276,
+      "median": 3.1526820251,
       "p10": 1.38812794377,
-      "p90": 4.72425965573
+      "p90": 4.5687772719
     }
   },
   "scenario": "adversarial",

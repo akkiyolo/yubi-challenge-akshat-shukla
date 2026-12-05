@@ -2,44 +2,44 @@
   "accounts": 50,
   "agents": {
     "decisions": 24902,
-    "target_recomputations": 1312
+    "target_recomputations": 1313
   },
   "book": {
-    "aum_end": 313822164.705,
+    "aum_end": 314038631.215,
     "aum_start": 296986766.03,
     "contributions": 334988028.2,
-    "total_costs": 638440.432789,
-    "total_traded": 638504877.792,
-    "twr_total_return": 0.0972545191174,
-    "withdrawals": 49097269.0778
+    "total_costs": 606417.889071,
+    "total_traded": 606482328.488,
+    "twr_total_return": 0.098073559877,
+    "withdrawals": 49139888.5945
   },
-  "config_sha256": "56a3dcc87b22f595ce9a9af2d34d791efa9a10d89179c734c9c96ff7035ee561",
+  "config_sha256": "f0f5c747cf989eb2fed7906638aa4708aa5270df101691fdff2a6719c54287f3",
   "executed_breaches": 0,
   "first_date": "2023-12-20",
   "gate": {
     "by_reason": {
       "LIQUIDITY_RESERVE": 10,
-      "OK": 3527,
+      "OK": 3251,
       "SUSPENDED": 1
     },
     "by_status": {
-      "APPROVED": 3527,
-      "REJECTED": 3,
-      "RESIZED": 8
+      "APPROVED": 3251,
+      "REJECTED": 4,
+      "RESIZED": 7
     },
-    "orders_evaluated": 3538,
-    "proposals": 620,
+    "orders_evaluated": 3262,
+    "proposals": 573,
     "rogue_by_reason": {},
     "rogue_orders": {},
-    "rule_checks": 30431
+    "rule_checks": 28511
   },
   "invariants": {
     "account_days_checked": 25200,
     "conservation_within_1e-8": true,
-    "fills_checked": 3535,
+    "fills_checked": 3258,
     "max_conservation_rel_error_log10_ceil": -15,
     "min_cash": 0.0,
-    "passive_cap_drift_account_days": 57,
+    "passive_cap_drift_account_days": 66,
     "unsuitable_holding_account_days": 33
   },
   "last_date": "2025-11-24",
@@ -93,40 +93,40 @@
       "p90": 0.236445169983
     },
     "sys_ann_return": {
-      "mean": 0.04119999241,
-      "median": 0.0387497524165,
-      "p10": 0.0276946438722,
+      "mean": 0.0412950868348,
+      "median": 0.0384715399952,
+      "p10": 0.0228687692267,
       "p90": 0.0637341476885
     },
     "sys_ann_vol": {
-      "mean": 0.0709435008069,
-      "median": 0.0632599127639,
+      "mean": 0.0708949168657,
+      "median": 0.0642455233562,
       "p10": 0.00729373854452,
-      "p90": 0.137650703058
+      "p90": 0.136771363755
     },
     "sys_max_drawdown": {
-      "mean": 0.133249860157,
-      "median": 0.131405300861,
+      "mean": 0.134457918697,
+      "median": 0.136082800088,
       "p10": 0.0029492954456,
-      "p90": 0.27134113008
+      "p90": 0.271389521433
     },
     "sys_sharpe": {
-      "mean": -0.670326027736,
-      "median": -0.281372432874,
+      "mean": -0.668191158554,
+      "median": -0.287705943107,
       "p10": -0.798491864293,
       "p90": 0.0681851176826
     },
     "tracking_error": {
-      "mean": 0.0249471731801,
-      "median": 0.0207498212263,
+      "mean": 0.0246408565663,
+      "median": 0.0181027197015,
       "p10": 0.000411309815735,
-      "p90": 0.0553421635519
+      "p90": 0.0544298521524
     },
     "turnover_ann": {
-      "mean": 1.35587371547,
-      "median": 1.55331492106,
+      "mean": 1.30723743696,
+      "median": 1.41528670213,
       "p10": 0.463104685785,
-      "p90": 2.00764854708
+      "p90": 2.07650463458
     }
   },
   "scenario": "stress",

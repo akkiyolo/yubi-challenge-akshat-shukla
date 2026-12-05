@@ -128,3 +128,20 @@ real defects in AI-generated code, recorded as they were found. None are invente
   files are byte-identical between the Linux container and Windows.
 - **Commit:** "Round summary floats to 12 significant figures..." and "summary.json:
   report conservation error magnitude...".
+
+---
+
+## 7. Judgment flaw: a default that the AI's own evidence did not support
+
+- **What was wrong:** the AI ran a held-out ablation over `mvo_blend` ∈ {1, 0.5, 0.25, 0}.
+  Pure risk parity (0) won on return, Sharpe and turnover in both base and stress. The AI
+  still shipped 0.25 and justified it with prose ("keeps a bounded return tilt for
+  aggressive clients") that no number supported.
+- **How it was found:** a final critical review before the defense, asking "what would a
+  strict reviewer attack?". The DEFENSE.md answer also still quoted a pre-fix number
+  (MVO "costs about 1.2%/yr").
+- **Fix:** default changed to `mvo_blend: 0`. The MVO path is skipped entirely when the blend
+  is 0, which also removed the solver from the hot path. The MVO code stays tested and
+  configurable. DECISIONS, DEFENSE, README and SUBMISSION were regenerated from the new
+  `make bench` output.
+- **Lesson:** a pre-registered ablation only means something if the decision follows it.

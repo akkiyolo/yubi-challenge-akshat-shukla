@@ -112,7 +112,7 @@ class InvariantChecker:
             exp_h[i] += f.quantity if f.side == "BUY" else -f.quantity
             exp_cash += f.cash_delta
         if (
-            not np.allclose(exp_h, now.holdings, rtol=0, atol=1e-9)
+            float(np.max(np.abs(exp_h - now.holdings), initial=0.0)) > 1e-9
             or abs(exp_cash - now.cash) > ABS_TOL
         ):
             self._fail(day, account, "state does not match yesterday's state plus today's events")

@@ -425,7 +425,7 @@ def write_markdown(path: Path, b: dict[str, Any]) -> None:
         )
     L += [
         "",
-        "Reading: forecasts built from trailing means add turnover and no return. Pure risk parity (0.0) is best in this synthetic world. The default 0.25 keeps a bounded return tilt for aggressive clients (see docs/DECISIONS.md).",
+        "Reading: forecasts built from trailing means add turnover and no return. The default is chosen from this table, not the evaluation seed (see docs/DECISIONS.md).",
         "",
     ]
 

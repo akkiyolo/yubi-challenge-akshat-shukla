@@ -123,7 +123,7 @@ class PortfolioAgent:
         if est.day != self._cache_day:
             self._cache.clear()
             self._cache_day = est.day
-        use_rp = profile.risk_score <= cfg.risk_parity_max_score
+        use_rp = profile.risk_score <= cfg.risk_parity_max_score or cfg.mvo_blend <= 0.0
         lam = cfg.risk_aversion_by_risk[profile.risk_score - 1]
         # Sleeve weight w becomes k * budget * w <= budget * w in the final portfolio, so
         # bounding w by cap / budget keeps MVO inside the asset caps (k <= 1).

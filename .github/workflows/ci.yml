@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.19"
+      - name: Install (locked)
+        run: uv sync --frozen
+      - name: Lint, format, types, tests
+        run: make check
+      - name: Run all scenarios
+        run: make run
+      - name: Reproducibility - committed summaries must match this Linux run byte for byte
+        run: git diff --exit-code -- reports/summary.json reports/base/summary.json reports/stress/summary.json reports/adversarial/summary.json
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (base images pinned by digest)
+        run: docker build -t yubi-apms .
+      - name: Run offline
+        run: |
+          mkdir -p out
+          docker run --rm --network none -v "$PWD/out:/app/reports" yubi-apms
+          grep -q '"executed_breaches_total": 0' out/summary.json

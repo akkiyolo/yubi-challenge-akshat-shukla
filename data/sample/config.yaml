@@ -25,6 +25,7 @@ strategy:
   drift_band: 0.04           # absolute weight drift that triggers a rebalance
   cap_buffer: 0.95           # targets use 95% of each cap
   risk_parity_max_score: 2   # risk score 1-2 -> risk parity, 3-5 -> mean-variance
+  mvo_blend: 0.25            # MVO tilt for scores 3-5 (rest risk parity); ablation in reports/benchmarks.md
   target_vol_by_risk: [0.04, 0.07, 0.10, 0.14, 0.18]
   risk_aversion_by_risk: [12.0, 8.0, 5.0, 3.5, 2.5]
   derisk:

@@ -165,3 +165,18 @@ def test_rebalance_nets_orders_and_respects_band(cfg: AppConfig) -> None:
     assets = [o.asset_id for o in prop.orders]
     assert len(assets) == len(set(assets))  # one netted order per asset
     assert prop.orders[0].side is Side.SELL  # sells first
+
+
+def test_tilt_to_target_vol_hits_target_or_endpoint() -> None:
+    from src.agents.optim import tilt_to_target_vol
+
+    cov = np.diag([0.0004, 0.01, 0.0625])  # vols 2%, 10%, 25%
+    w0 = risk_parity(cov)
+    base_vol = float(np.sqrt(w0 @ cov @ w0))
+    assert np.array_equal(tilt_to_target_vol(w0, cov, base_vol * 0.5), w0)  # already risky enough
+    w = tilt_to_target_vol(w0, cov, 0.10)
+    assert float(np.sqrt(w @ cov @ w)) == pytest.approx(0.10, rel=1e-9)
+    assert w.sum() == pytest.approx(1.0) and (w >= 0).all() and w[2] > w0[2]
+    w_max = tilt_to_target_vol(w0, cov, 0.9)  # unreachable -> stops at the endpoint
+    sig = np.sqrt(np.diag(cov))
+    assert np.allclose(w_max, sig / sig.sum())

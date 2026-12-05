@@ -102,6 +102,32 @@ def mean_variance(
     return w
 
 
+def tilt_to_target_vol(w0: FloatArray, cov: FloatArray, target_vol: float) -> FloatArray:
+    """Raise a sleeve's volatility to `target_vol` without return forecasts.
+
+    Moves along w(t) = (1 - t) w0 + t w1 with w1_i ~ sigma_i (risk-seeking mirror of
+    inverse-vol). Portfolio variance is a convex quadratic in t,
+        f(t) = a t^2 + b t + c - target^2,  a = d'Sd, b = 2 w0'Sd, c = w0'S w0, d = w1 - w0,
+    and f(0) < 0 here, so there is exactly one crossing t* in (0, inf): the positive
+    root. We take min(t*, 1). If w0 already meets the target, it is returned unchanged.
+    """
+    c = float(w0 @ cov @ w0)
+    if c >= target_vol**2:
+        return w0
+    sig = np.sqrt(np.diag(cov))
+    w1 = sig / sig.sum()
+    d = w1 - w0
+    a = float(d @ cov @ d)
+    b = 2.0 * float(w0 @ cov @ d)
+    f0 = c - target_vol**2
+    if a <= 1e-18:
+        t = 1.0
+    else:
+        disc = max(b * b - 4.0 * a * f0, 0.0)
+        t = min(1.0, (-b + np.sqrt(disc)) / (2.0 * a))
+    return np.asarray((1.0 - t) * w0 + t * w1, dtype=np.float64)
+
+
 def apply_caps(
     weights: FloatArray,
     asset_caps: FloatArray,

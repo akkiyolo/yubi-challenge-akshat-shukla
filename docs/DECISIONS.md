@@ -23,11 +23,12 @@ One line each: **choice**, the alternative, and why.
 - **Suspension instead of delisting** in the stress scenario (halt, then resume at a −25% gap). Why: it tests the "asset suspended while held" path without needing corporate-action accounting.
 
 ## Strategy
-- **Risk parity for risk scores 1–2, mean-variance for 3–5.** Why: conservative clients shouldn't depend on noisy return forecasts. RP needs only the covariance. MVO uses forecasts for clients who accept risk.
+- **Risk parity for risk scores 1–2; for scores 3–5 a 75% risk parity / 25% mean-variance blend (`mvo_blend`).** Alt: pure MVO for 3–5. Why: an ablation on held-out seeds 1–3 (never the evaluation seed 42), over a grid of {1, 0.5, 0.25, 0} fixed in advance, showed pure MVO costing return and turnover against risk parity (before the vol-tilt: −1.2%/yr and 3.5× turnover; after it, about −0.5%/yr; final numbers in benchmarks.md). Trailing-mean forecasts are noise (DeMiguel et al. 2009). The 25% tilt keeps a bounded return view for clients who accept risk, at about 0.2–0.45%/yr. Set `mvo_blend: 0` for pure risk parity. The table is in reports/benchmarks.md.
 - **Expected returns: 25% trailing mean + 75% cross-sectional mean.** Why: trailing means are very noisy, and heavy shrinkage stops MVO from chasing them.
 - **Ledoit–Wolf on standardised returns (correlation toward identity).** Alt: LW toward a scaled identity on covariances. Why: asset vols differ ~50×, so a scaled-identity target would distort the variances themselves.
 - **Rolling 126-day window + LW** instead of EWMA + LW. Why: the LW intensity formula is exact for equally weighted samples, and it's easier to defend.
-- **Volatility targeting overlay** (target vol by risk score × RiskAgent multiplier). Why: one interpretable lever that ties the risk score, drawdown control and the cash-fund allocation together.
+- **Two-sided volatility targeting** (target vol by risk score × RiskAgent multiplier). Above target: scale the sleeve down into the cash fund. Below target: tilt along the line from the sleeve to w_i ∝ σ_i until vol hits the target (closed-form quadratic root, `optim.tilt_to_target_vol`). Alt: scale-down only. Why: risk parity alone is bond-heavy, so aggressive and conservative clients got nearly the same portfolio (AI audit #5). The tilt uses no return forecasts.
+- **Weight trimmed by caps goes to the cash-like fund, not idle cash.** Why: otherwise a risk-1 client with one eligible bond held ~50% uninvested cash.
 - **Drift band 4% + reoptimise every 21 days**, not daily. Why: avoids churn; costs are real in the simulation.
 - **Targets use 95% of each cap (`cap_buffer`).** Why: room for price drift before a hard cap is touched.
 - **Passive cap drift is monitored, not halting.** Why: it's caused by the market, not by a trade, so it isn't an executed breach. The RebalanceAgent sells on its next decision. Counts are reported.

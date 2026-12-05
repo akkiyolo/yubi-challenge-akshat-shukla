@@ -5,7 +5,7 @@ SEED    ?= 42
 IMAGE   ?= yubi-apms:latest
 RUN_ARGS = --seed $(SEED) --accounts 50 --clients data/sample/clients.yaml
 
-.PHONY: help install run run-base run-stress run-adversarial run-csv test cov lint typecheck check bench sample docker-build docker-run clean
+.PHONY: wordcount help install run run-base run-stress run-adversarial run-csv test cov lint typecheck check bench sample docker-build docker-run clean
 
 help:
 	@echo "make run | test | check | bench | docker-build | docker-run | sample | clean"
@@ -56,3 +56,6 @@ docker-run: docker-build
 
 clean:
 	$(UV) run python -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ('reports', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.hypothesis')]"
+
+wordcount:
+	$(UV) run python scripts/wordcount.py SUBMISSION.md

@@ -81,6 +81,7 @@ class StrategyConfig:
     drift_band: float
     cap_buffer: float  # targets use this fraction of every cap, leaving room for drift
     risk_parity_max_score: int  # risk scores <= this use risk parity, above use MVO
+    mvo_blend: float  # weight of the MVO solution in the risky sleeve (rest: risk parity)
     target_vol_by_risk: list[float]
     risk_aversion_by_risk: list[float]
     derisk: DeriskConfig

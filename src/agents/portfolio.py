@@ -4,8 +4,11 @@
    suitable (rating <= client allowance) and whose class the client may hold.
 2. Risky sleeve: risk parity for conservative clients (no return forecasts needed),
    long-only mean-variance for the rest (risk aversion set by risk score).
-3. Volatility targeting: scale the risky sleeve so expected vol <= client target x the
-   RiskAgent multiplier; the remainder goes to the cash-like asset(s).
+3. Volatility targeting to the client's target (by risk score x RiskAgent multiplier):
+   * sleeve vol above target -> scale it down, the remainder goes to the cash-like asset
+   * sleeve vol below target -> tilt it toward riskier assets along the straight line to
+     w_i ~ sigma_i (the mirror image of inverse-vol), stopping where vol hits the target.
+     Without this, risk parity is bond-heavy and every client looks conservative.
 4. Caps: every asset/class cap x cap_buffer is enforced by water-filling, leaving room
    for price drift before a hard cap is touched.
 
@@ -25,7 +28,7 @@ from src.agents.messages import (
     TargetAllocation,
     frozen_array,
 )
-from src.agents.optim import apply_caps, mean_variance, risk_parity
+from src.agents.optim import apply_caps, mean_variance, risk_parity, tilt_to_target_vol
 from src.clients.profile import ClientProfile
 from src.config import StrategyConfig
 from src.domain import AssetMeta
@@ -85,8 +88,9 @@ class PortfolioAgent:
             if len(risky):
                 w_r, strategy = self._risky_sleeve(est, profile, risky, asset_caps, budget)
                 sub = est.cov[np.ix_(risky, risky)]
-                vol = float(np.sqrt(max(w_r @ sub @ w_r, 1e-16)))
                 tgt = cfg.target_vol_by_risk[profile.risk_score - 1] * signal.multiplier
+                w_r = tilt_to_target_vol(w_r, sub, tgt)
+                vol = float(np.sqrt(max(w_r @ sub @ w_r, 1e-16)))
                 k = min(1.0, tgt / vol)
                 raw[risky] = k * w_r
             if len(safe):
@@ -94,12 +98,14 @@ class PortfolioAgent:
                 strategy = strategy or "cash_fund"
             caps_free = asset_caps.copy()
             caps_free[frozen] = 0.0
-            capped = apply_caps(
-                raw * budget,
-                caps_free,
-                self._classes,
-                _minus_frozen(class_caps, self._classes, weights),
-            )
+            room = _minus_frozen(class_caps, self._classes, weights)
+            capped = apply_caps(raw * budget, caps_free, self._classes, room)
+            spill = budget * float(raw.sum()) - float(capped.sum())
+            if len(safe) and spill > 1e-12:
+                # weight trimmed by caps goes to the cash-like asset (within its own caps)
+                # rather than sitting idle as uninvested cash
+                capped[safe] += spill / len(safe)
+                capped = apply_caps(capped, caps_free, self._classes, room)
             weights = weights + capped
         return TargetAllocation(
             acct.account_id, acct.day, frozen_array(weights), strategy or "cash", signal.level
@@ -126,7 +132,12 @@ class PortfolioAgent:
         key = (tuple(idx.tolist()), use_rp, lam, tuple(upper.tolist()) if not use_rp else ())
         if key not in self._cache:
             sub = est.cov[np.ix_(idx, idx)]
-            w = risk_parity(sub) if use_rp else mean_variance(est.mu[idx], sub, lam, upper)
+            w = risk_parity(sub)
+            if not use_rp:
+                # MVO is blended with risk parity: pure MVO on noisy forecasts produces
+                # corner solutions that swing every re-optimisation (see DECISIONS.md)
+                a = cfg.mvo_blend
+                w = a * mean_variance(est.mu[idx], sub, lam, upper) + (1.0 - a) * w
             self._cache[key] = w
         return self._cache[key], ("risk_parity" if use_rp else "mean_variance")
 

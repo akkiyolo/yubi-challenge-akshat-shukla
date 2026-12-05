@@ -83,3 +83,28 @@ real defects in AI-generated code, recorded as they were found. None are invente
 - **Fix:** no allowed asset means the baseline holds all cash, so its returns are 0 (an
   explicit guard), and the docstring states it.
 - **Commit:** "Add market, ledger, invariant, scenario and edge-case tests".
+
+---
+
+## 5. Design flaw: every client's portfolio was nearly the same (bond-heavy)
+
+- **What was wrong:** the AI-designed PortfolioAgent used risk parity plus a vol-target
+  overlay that could only scale risk *down*. Risk parity's sleeve volatility (~4–5%) was
+  below every client's target (4–18%), so the overlay never bound. Aggressive (risk 5) and
+  conservative clients both ended up ~50% government bonds, with under 10% equity. All
+  invariants held, so no test failed: the system was compliant but did not serve the
+  clients' stated risk appetite.
+- **How it was found:** by reading the generated report (the "allocation by asset class"
+  chart), not by a test. A first benchmark also showed the system ~2.3%/yr behind its own
+  buy-and-hold baseline.
+- **Diagnosis:** an optimiser objective was mis-specified: "volatility ≤ target" was coded
+  where "volatility ≈ target" was meant. A second, smaller issue: weight trimmed by caps
+  went to idle cash (~15% of the book) instead of the cash-like fund.
+- **Fix:** two-sided targeting (`optim.tilt_to_target_vol`) tilts the sleeve toward
+  w_i ∝ σ_i until expected vol equals the target, using the positive root of a convex
+  quadratic. Cap overflow spills into the cash-like fund. Equity share went from ~8% to
+  ~22% and idle cash from ~15% to ~7% (about the reserves). Base-scenario median Sharpe
+  went from about −0.04 to about 0.52. Unit test: `test_tilt_to_target_vol_hits_target_or_endpoint`.
+- **Lesson:** invariant tests prove safety, not suitability-in-spirit. The reports are part
+  of the verification loop.
+- **Commit:** "Two-sided vol targeting, cap spill to cash fund, benchmarks, docs".

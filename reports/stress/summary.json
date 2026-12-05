@@ -35,8 +35,9 @@
   },
   "invariants": {
     "account_days_checked": 25200,
+    "conservation_within_1e-8": true,
     "fills_checked": 3535,
-    "max_conservation_rel_error": 5.35908834739e-16,
+    "max_conservation_rel_error_log10_ceil": -15,
     "min_cash": 0.0,
     "passive_cap_drift_account_days": 57,
     "unsuitable_holding_account_days": 33

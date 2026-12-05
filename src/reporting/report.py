@@ -77,7 +77,11 @@ def build_summary(
             "invariants": {
                 "account_days_checked": inv.account_days_checked,
                 "fills_checked": inv.fills_checked,
-                "max_conservation_rel_error": inv.max_conservation_error,
+                # exact value is float noise (differs across CPUs); its magnitude is stable
+                "max_conservation_rel_error_log10_ceil": int(
+                    np.ceil(np.log10(max(inv.max_conservation_error, 1e-300)))
+                ),
+                "conservation_within_1e-8": bool(inv.max_conservation_error <= 1e-8),
                 "min_cash": inv.min_cash,
                 "passive_cap_drift_account_days": inv.passive_drift_account_days,
                 "unsuitable_holding_account_days": inv.unsuitable_holding_account_days,
@@ -317,7 +321,7 @@ th:first-child,td:first-child{{text-align:left}} img{{max-width:100%}} details{{
 <h2>Compliance gate activity</h2><img alt="gate" src="data:image/png;base64,{imgs["gate"]}">
 {_table(gate_rows, ["status / reason", "count"])}
 <p class="muted">Every decision is logged with its reason code in gate_decisions.csv. Max conservation error
-{inv["max_conservation_rel_error"]:.2e}; passive cap-drift account-days {inv["passive_cap_drift_account_days"]}
+{res.invariants.max_conservation_error:.2e}; passive cap-drift account-days {inv["passive_cap_drift_account_days"]}
 (price moves, cured by the next rebalance); unsuitable-holding account-days {inv["unsuitable_holding_account_days"]}
 (after a profile downgrade, until sold or while suspended).</p>
 <h2>Accounts</h2><details open><summary>Per-account metrics</summary>{_table(rows, acct_cols)}</details>

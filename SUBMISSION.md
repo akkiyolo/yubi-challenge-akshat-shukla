@@ -60,4 +60,4 @@ Remediation:
 3. Skip in-band accounts early.
 
 ### 8. AI Assistance Audit Log
-Built with **Claude Code (Claude Opus 5.5)**, reviewed by the candidate; five real defects are in `docs/AI_AUDIT_NOTES.md`. Key one: the AI-derived cap bound ignored the costs of *later* buys in the same batch, so an earlier buy ended 0.0033% over its cap. The independent invariant checker caught it on the first adversarial run (`EQ_MID 0.350033 > 0.35`). Fix: bound against worst-case post-batch NAV (order-independent). A mutation check then showed the AI's Hypothesis test *could not* detect the old bug. A targeted multi-buy property now does.
+Built with **Claude Code (Claude Opus 5.5)**, reviewed by the candidate; six real defects are in `docs/AI_AUDIT_NOTES.md`. Key one: the AI-derived cap bound ignored the costs of *later* buys in the same batch, so an earlier buy ended 0.0033% over its cap. The independent invariant checker caught it on the first adversarial run (`EQ_MID 0.350033 > 0.35`). Fix: bound against worst-case post-batch NAV (order-independent). A mutation check then showed the AI's Hypothesis test *could not* detect the old bug. A targeted multi-buy property now does.

@@ -108,3 +108,23 @@ real defects in AI-generated code, recorded as they were found. None are invente
 - **Lesson:** invariant tests prove safety, not suitability-in-spirit. The reports are part
   of the verification loop.
 - **Commit:** "Two-sided vol targeting, cap spill to cash fund, benchmarks, docs".
+
+---
+
+## 6. Wrong assumption: "rounding to 10 decimals makes output platform-independent"
+
+- **What was wrong:** the AI rounded summary floats to 10 *decimal places* and claimed in
+  DECISIONS.md that this absorbs last-bit numeric differences between machines.
+  It doesn't for large values (INR sums around 1e8), and the summary also contained a
+  pure float-noise value (the maximum conservation error, ~5e-16).
+- **How it was found:** final verification. A fresh clone was built and run in the Linux
+  Docker container and its `summary.json` was compared byte-for-byte with the Windows
+  host's. `total_costs` differed at the 13th significant digit
+  (`378152.2243683058` vs `378152.224368306`), and the conservation error differed
+  (5.06e-16 vs 4.99e-16).
+- **Fix:** round to 12 *significant figures*. Report the conservation error as its
+  order of magnitude (`log10` ceiling = −15) plus a `conservation_within_1e-8` flag; the
+  exact value stays in the HTML report and benchmarks. After the fix, all four summary
+  files are byte-identical between the Linux container and Windows.
+- **Commit:** "Round summary floats to 12 significant figures..." and "summary.json:
+  report conservation error magnitude...".

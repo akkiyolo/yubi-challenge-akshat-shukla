@@ -41,7 +41,7 @@ Exit codes: `0` success, `2` invariant violation (run halted, precise message on
 ## Other commands
 
 ```bash
-make test                  # full pytest + Hypothesis suite with coverage (~30 s)
+make test                  # 151 pytest + Hypothesis cases with coverage (~25 s; 99% on compliance/ledger/invariants)
 make check                 # ruff + ruff format --check + mypy --strict (compliance, ledger) + tests
 make bench                 # reports/benchmarks.md: latency, throughput, baselines, robustness, 10x scaling, cProfile
 make run-base | run-stress | run-adversarial

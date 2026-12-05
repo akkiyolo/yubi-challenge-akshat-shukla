@@ -4,7 +4,7 @@
 
 **Institution & Roll Identifier:** VIT Bhopal University | 23BCE10711
 
-**GitHub Repository Link:** https://github.com/akkiyolo/autonomous-portfolio-management-system
+**GitHub Repository Link:** https://github.com/akkiyolo/yubi-challenge-akshat-shukla
 
 **Target Commit Hash:** <COMMIT_SHA>
 

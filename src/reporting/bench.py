@@ -15,6 +15,7 @@ import argparse
 import cProfile
 import ctypes
 import dataclasses
+import functools
 import io
 import json
 import os
@@ -117,6 +118,10 @@ def environment(seed: int) -> dict[str, Any]:
 # --------------------------------------------------------------------------- pieces
 
 
+def _median(rows: list[dict[str, Any]], key: str) -> float:
+    return float(np.median([r[key] for r in rows if key in r]))
+
+
 def timed_run(cfg: AppConfig, spec: RunSpec) -> tuple[Any, float]:
     t0 = time.perf_counter()
     res = run(cfg, spec)
@@ -176,7 +181,7 @@ def robustness(cfg: AppConfig, seeds: list[int], accounts: int) -> dict[str, Any
             rows = account_metrics(
                 res, cfg.simulation.risk_free_annual, cfg.simulation.trading_days_per_year
             )
-            med = lambda k: float(np.median([r[k] for r in rows if k in r]))  # noqa: E731
+            med = functools.partial(_median, rows)
             per.append(
                 {
                     "breaches": res.invariants.executed_breaches,
@@ -214,7 +219,7 @@ def ablation(cfg: AppConfig, seeds: list[int], accounts: int) -> list[dict[str, 
                 rows = account_metrics(
                     res, cfg.simulation.risk_free_annual, cfg.simulation.trading_days_per_year
                 )
-                med = lambda k: float(np.median([r[k] for r in rows if k in r]))  # noqa: E731
+                med = functools.partial(_median, rows)
                 vals.append(
                     (
                         med("sys_ann_return") - med("bh_ann_return"),

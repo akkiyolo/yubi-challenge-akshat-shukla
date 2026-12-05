@@ -320,7 +320,7 @@ th:first-child,td:first-child{{text-align:left}} img{{max-width:100%}} details{{
 (after a profile downgrade, until sold or while suspended).</p>
 <h2>Accounts</h2><details open><summary>Per-account metrics</summary>{_table(rows, acct_cols)}</details>
 </body></html>"""
-    path.write_text(doc, encoding="utf-8")
+    path.write_text(doc, encoding="utf-8", newline="\n")
 
 
 def write_reports(
@@ -332,7 +332,7 @@ def write_reports(
     )
     summary = build_summary(res, cfg, config_text, rows)
     (out_dir / "summary.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     cols = sorted({k for r in rows for k in r}, key=lambda c: (c != "account_id", c))
     with (out_dir / "accounts.csv").open("w", newline="", encoding="utf-8") as fh:

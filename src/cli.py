@@ -104,6 +104,7 @@ def _index_html(out: Path, summaries: dict[str, dict[str, Any]]) -> None:
         "</head><body><h1>Autonomous Portfolio Management System</h1><table><tr><th>scenario</th><th>executed breaches</th>"
         f"<th>orders</th><th>resized</th><th>rejected</th><th>book TWR</th></tr>{rows}</table></body></html>",
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -126,7 +127,7 @@ def cmd_run_all(args: argparse.Namespace) -> int:
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "summary.json").write_text(
-        json.dumps(combined, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(combined, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     _index_html(args.out, summaries)
     print(

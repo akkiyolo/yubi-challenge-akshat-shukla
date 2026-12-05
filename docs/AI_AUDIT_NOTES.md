@@ -28,7 +28,28 @@ real defects in AI-generated code, recorded as they were found. None are invente
   can destroy. Every later buy is bounded by the free cash, so NAV can never fall below
   `F`. A cap that holds against `F` therefore holds after any remaining orders. The bound
   became `q <= (cap*F - h p) / p`, which is simpler and provably order-independent.
-  Regression coverage: the Hypothesis property test generates multi-order malicious
-  batches and asserts that the final post-batch state respects every cap.
+  Regression coverage: `test_batch_of_buys_respects_caps_after_all_costs` and the
+  Hypothesis property `test_multi_buy_batches_respect_caps_after_all_costs` (see entry 2).
 - **Commit:** first committed already fixed, in the initial implementation commit
   ("Implement APMS end to end..."). The buggy version never reached git.
+
+---
+
+## 2. The AI-written property test was too weak to catch entry 1
+
+- **What was wrong:** the first Hypothesis test (`test_gate_never_approves_a_violation`)
+  draws fully random profiles, states and malicious batches, and it passed 600 examples.
+  But random class caps leave most classes capped at 0, and random batches are mostly
+  rejected. The path where entry 1 lives (several large buys, all resized *and approved*
+  in one batch, with non-trivial costs) almost never came up.
+- **How it was found:** mutation check. We re-inserted the buggy cap formula from
+  entry 1 into the gate and ran the property suite: it **still passed**. A safety test
+  that passes on known-broken code gives false confidence.
+- **Diagnosis:** wide random generation is not the same as covering the risky path.
+  The generator spent its budget on inputs the gate rejects early.
+- **Fix:** added a targeted generator, `clean_multi_buy`. Every buy passes the hard rules
+  (all classes capped > 0, suitable, unrestricted, tradable), there are 2–5 distinct huge
+  buys per batch, and costs are between 0.1% and 2%. Against the mutant it fails at once,
+  with the falsifying example `4922.48 <= 0.5 * 9694.67`. Against the real gate it
+  passes 400 examples. The broad test is kept for malformed and malicious input coverage.
+- **Commit:** "Add gate, capability and property tests" (this commit series).

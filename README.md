@@ -1,5 +1,7 @@
 # Autonomous Portfolio Management System
 
+[![ci](https://github.com/akkiyolo/yubi-challenge-akshat-shukla/actions/workflows/ci.yml/badge.svg)](https://github.com/akkiyolo/yubi-challenge-akshat-shukla/actions/workflows/ci.yml)
+
 Yubi Campus Challenge, **Problem 5**. A multi-agent system that manages **50 client
 accounts over a simulated two-year horizon (504 trading days)** with **zero compliance
 breaches and zero unsuitable trades**, under base, stress and adversarial conditions.

@@ -404,7 +404,7 @@ def write_markdown(path: Path, b: dict[str, Any]) -> None:
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for name, v in rb.items():
-        ms = lambda k, f=pct: f"{f(v[k]['mean'])} ± {f(v[k]['std'])}"  # noqa: E731
+        ms = lambda k, f=pct, v=v: f"{f(v[k]['mean'])} ± {f(v[k]['std'])}"  # noqa: E731
         num = lambda x: f"{x:.2f}"  # noqa: E731
         L.append(
             f"| {name} | {v['breaches']['mean']:.0f} | {ms('sys_ret')} | {ms('bh_ret')} | {ms('sys_sharpe', num)} | {ms('bh_sharpe', num)} | {ms('sys_mdd')} | {ms('bh_mdd')} | {ms('turnover', num)} |"

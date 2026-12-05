@@ -37,9 +37,11 @@ SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
-def _round(x: Any, nd: int = 10) -> Any:
+def _round(x: Any, nd: int = 12) -> Any:
+    """Round floats to `nd` significant figures so last-bit differences between
+    platforms (summation order, libm) do not change the output bytes."""
     if isinstance(x, float):
-        return round(x, nd) if np.isfinite(x) else str(x)
+        return float(f"{x:.{nd}g}") if np.isfinite(x) else str(x)
     if isinstance(x, dict):
         return {str(k): _round(v, nd) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
@@ -339,7 +341,7 @@ def write_reports(
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
         w.writeheader()
         for r in rows:
-            w.writerow(_round(r, 8))
+            w.writerow(_round(r, 10))
     with (out_dir / "gate_decisions.csv").open("w", newline="", encoding="utf-8") as fh:
         w2 = csv.writer(fh, lineterminator="\n")
         w2.writerow(

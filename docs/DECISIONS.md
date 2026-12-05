@@ -39,5 +39,5 @@ One line each: **choice**, the alternative, and why.
 - **Dataclasses, not pydantic.** Why: one fewer dependency, and frozen dataclasses are enough for typed immutable messages.
 - **No scipy:** risk parity (CCD), projected-gradient MVO and the exact capped-simplex projection are in about 100 lines of NumPy. Why: fewer dependencies, and every line can be explained.
 - **The Docker image runs as root.** Alt: a non-root user. Why: a host bind mount that Docker creates is root-owned and a non-root user can't write reports into it. The container needs no network and no secrets.
-- **summary.json rounds floats to 10 decimals and has no timings.** Why: byte-identical across runs, and robust to last-bit BLAS differences between machines.
+- **summary.json rounds floats to 12 significant figures and has no timings.** Alt: 10 decimal places. Why: byte-identical across runs *and across platforms*. Decimal rounding still let last-bit summation differences through on large sums (Windows vs the Linux container differed in `total_costs` at the 13th digit); significant-figure rounding absorbs them.
 - **The brief PDF isn't committed** (gitignored). Why: we're not sure it may be redistributed in a public repo.

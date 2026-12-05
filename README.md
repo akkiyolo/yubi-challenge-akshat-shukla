@@ -174,7 +174,7 @@ generated from the seed.
 
 One `--seed` drives independent NumPy streams (market, clients, scenario, rogue) through
 `SeedSequence.spawn`. `summary.json` contains no timings or paths, and floats are rounded
-to 10 decimals. `tests/test_scenarios.py` proves byte-identical output for the same seed.
+to 12 significant figures, so the Linux container and a Windows host produce the same bytes. `tests/test_scenarios.py` proves byte-identical output for the same seed.
 
 ## Project layout
 

@@ -1,10 +1,10 @@
 **Submission Header:** Problem 5 – Autonomous Portfolio Management System
 
-**Candidate Name:** <FULL_NAME>
+**Candidate Name:** Akshat Shukla
 
-**Institution & Roll Identifier:** <COLLEGE_NAME> | <ROLL_NUMBER>
+**Institution & Roll Identifier:** VIT Bhopal University | 23BCE10711
 
-**GitHub Repository Link:** <REPO_URL>
+**GitHub Repository Link:** https://github.com/akkiyolo/autonomous-portfolio-management-system
 
 **Target Commit Hash:** <COMMIT_SHA>
 

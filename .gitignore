@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+# generated outputs (summaries and benchmarks are committed explicitly at freeze time)
+reports/**/ledger.jsonl
+reports/**/gate_decisions.csv
+reports/profile_*.txt
+# brief PDF is not redistributed
+*.pdf

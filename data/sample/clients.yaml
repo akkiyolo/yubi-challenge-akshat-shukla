@@ -1,0 +1,2461 @@
+clients:
+- client_id: C001
+  risk_score: 3
+  horizon_years: 8.0
+  initial_cash: 5994119.36
+  liquidity_reserve: 0.098
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows: []
+  profile_changes: []
+- client_id: C002
+  risk_score: 1
+  horizon_years: 10.0
+  initial_cash: 3251583.7
+  liquidity_reserve: 0.049
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GSEC_LONG
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 52755.41
+  - day: 42
+    kind: contribution
+    amount: 52755.41
+  - day: 63
+    kind: contribution
+    amount: 52755.41
+  - day: 84
+    kind: contribution
+    amount: 52755.41
+  - day: 105
+    kind: contribution
+    amount: 52755.41
+  - day: 126
+    kind: contribution
+    amount: 52755.41
+  - day: 147
+    kind: contribution
+    amount: 52755.41
+  - day: 168
+    kind: contribution
+    amount: 52755.41
+  - day: 189
+    kind: contribution
+    amount: 52755.41
+  - day: 210
+    kind: contribution
+    amount: 52755.41
+  - day: 231
+    kind: contribution
+    amount: 52755.41
+  - day: 252
+    kind: contribution
+    amount: 52755.41
+  - day: 273
+    kind: contribution
+    amount: 52755.41
+  - day: 294
+    kind: contribution
+    amount: 52755.41
+  - day: 315
+    kind: contribution
+    amount: 52755.41
+  - day: 336
+    kind: contribution
+    amount: 52755.41
+  - day: 357
+    kind: contribution
+    amount: 52755.41
+  - day: 378
+    kind: contribution
+    amount: 52755.41
+  - day: 390
+    kind: withdrawal
+    pct: 0.269
+  - day: 399
+    kind: contribution
+    amount: 52755.41
+  - day: 420
+    kind: contribution
+    amount: 52755.41
+  - day: 441
+    kind: contribution
+    amount: 52755.41
+  - day: 462
+    kind: contribution
+    amount: 52755.41
+  - day: 483
+    kind: contribution
+    amount: 52755.41
+  profile_changes: []
+- client_id: C003
+  risk_score: 1
+  horizon_years: 18.0
+  initial_cash: 2968213.7
+  liquidity_reserve: 0.066
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 30584.1
+  - day: 42
+    kind: contribution
+    amount: 30584.1
+  - day: 63
+    kind: contribution
+    amount: 30584.1
+  - day: 84
+    kind: contribution
+    amount: 30584.1
+  - day: 105
+    kind: contribution
+    amount: 30584.1
+  - day: 126
+    kind: contribution
+    amount: 30584.1
+  - day: 147
+    kind: contribution
+    amount: 30584.1
+  - day: 168
+    kind: contribution
+    amount: 30584.1
+  - day: 189
+    kind: contribution
+    amount: 30584.1
+  - day: 210
+    kind: contribution
+    amount: 30584.1
+  - day: 231
+    kind: contribution
+    amount: 30584.1
+  - day: 252
+    kind: contribution
+    amount: 30584.1
+  - day: 273
+    kind: contribution
+    amount: 30584.1
+  - day: 294
+    kind: contribution
+    amount: 30584.1
+  - day: 315
+    kind: contribution
+    amount: 30584.1
+  - day: 336
+    kind: contribution
+    amount: 30584.1
+  - day: 349
+    kind: withdrawal
+    pct: 0.262
+  - day: 357
+    kind: contribution
+    amount: 30584.1
+  - day: 378
+    kind: contribution
+    amount: 30584.1
+  - day: 399
+    kind: contribution
+    amount: 30584.1
+  - day: 420
+    kind: contribution
+    amount: 30584.1
+  - day: 441
+    kind: contribution
+    amount: 30584.1
+  - day: 462
+    kind: contribution
+    amount: 30584.1
+  - day: 483
+    kind: contribution
+    amount: 30584.1
+  profile_changes: []
+- client_id: C004
+  risk_score: 4
+  horizon_years: 14.0
+  initial_cash: 8978854.8
+  liquidity_reserve: 0.094
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 72958.67
+  - day: 42
+    kind: contribution
+    amount: 72958.67
+  - day: 63
+    kind: contribution
+    amount: 72958.67
+  - day: 84
+    kind: contribution
+    amount: 72958.67
+  - day: 105
+    kind: contribution
+    amount: 72958.67
+  - day: 126
+    kind: contribution
+    amount: 72958.67
+  - day: 147
+    kind: contribution
+    amount: 72958.67
+  - day: 168
+    kind: contribution
+    amount: 72958.67
+  - day: 189
+    kind: contribution
+    amount: 72958.67
+  - day: 210
+    kind: contribution
+    amount: 72958.67
+  - day: 231
+    kind: contribution
+    amount: 72958.67
+  - day: 252
+    kind: contribution
+    amount: 72958.67
+  - day: 273
+    kind: contribution
+    amount: 72958.67
+  - day: 294
+    kind: contribution
+    amount: 72958.67
+  - day: 315
+    kind: contribution
+    amount: 72958.67
+  - day: 336
+    kind: contribution
+    amount: 72958.67
+  - day: 357
+    kind: contribution
+    amount: 72958.67
+  - day: 378
+    kind: contribution
+    amount: 72958.67
+  - day: 399
+    kind: contribution
+    amount: 72958.67
+  - day: 420
+    kind: contribution
+    amount: 72958.67
+  - day: 441
+    kind: contribution
+    amount: 72958.67
+  - day: 462
+    kind: contribution
+    amount: 72958.67
+  - day: 483
+    kind: contribution
+    amount: 72958.67
+  profile_changes: []
+- client_id: C005
+  risk_score: 3
+  horizon_years: 15.0
+  initial_cash: 1241578.29
+  liquidity_reserve: 0.029
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows: []
+  profile_changes: []
+- client_id: C006
+  risk_score: 5
+  horizon_years: 7.0
+  initial_cash: 12402725.76
+  liquidity_reserve: 0.023
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows: []
+  profile_changes: []
+- client_id: C007
+  risk_score: 3
+  horizon_years: 20.0
+  initial_cash: 785131.6
+  liquidity_reserve: 0.091
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows: []
+  profile_changes: []
+- client_id: C008
+  risk_score: 4
+  horizon_years: 7.0
+  initial_cash: 1285187.58
+  liquidity_reserve: 0.074
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 338
+    kind: full_redemption
+  profile_changes: []
+- client_id: C009
+  risk_score: 2
+  horizon_years: 16.0
+  initial_cash: 16567855.09
+  liquidity_reserve: 0.046
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows: []
+  profile_changes: []
+- client_id: C010
+  risk_score: 2
+  horizon_years: 19.0
+  initial_cash: 49283661.19
+  liquidity_reserve: 0.05
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows: []
+  profile_changes: []
+- client_id: C011
+  risk_score: 3
+  horizon_years: 20.0
+  initial_cash: 1568415.87
+  liquidity_reserve: 0.048
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 266
+    kind: withdrawal
+    pct: 0.222
+  profile_changes: []
+- client_id: C012
+  risk_score: 5
+  horizon_years: 19.0
+  initial_cash: 15652027.24
+  liquidity_reserve: 0.05
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows: []
+  profile_changes: []
+- client_id: C013
+  risk_score: 3
+  horizon_years: 15.0
+  initial_cash: 7545371.31
+  liquidity_reserve: 0.054
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - CORP_HY
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 147545.42
+  - day: 42
+    kind: contribution
+    amount: 147545.42
+  - day: 63
+    kind: contribution
+    amount: 147545.42
+  - day: 84
+    kind: contribution
+    amount: 147545.42
+  - day: 105
+    kind: contribution
+    amount: 147545.42
+  - day: 126
+    kind: contribution
+    amount: 147545.42
+  - day: 147
+    kind: contribution
+    amount: 147545.42
+  - day: 168
+    kind: contribution
+    amount: 147545.42
+  - day: 189
+    kind: contribution
+    amount: 147545.42
+  - day: 210
+    kind: contribution
+    amount: 147545.42
+  - day: 231
+    kind: contribution
+    amount: 147545.42
+  - day: 252
+    kind: contribution
+    amount: 147545.42
+  - day: 273
+    kind: contribution
+    amount: 147545.42
+  - day: 294
+    kind: contribution
+    amount: 147545.42
+  - day: 315
+    kind: contribution
+    amount: 147545.42
+  - day: 336
+    kind: contribution
+    amount: 147545.42
+  - day: 357
+    kind: contribution
+    amount: 147545.42
+  - day: 378
+    kind: contribution
+    amount: 147545.42
+  - day: 399
+    kind: contribution
+    amount: 147545.42
+  - day: 420
+    kind: contribution
+    amount: 147545.42
+  - day: 441
+    kind: contribution
+    amount: 147545.42
+  - day: 462
+    kind: contribution
+    amount: 147545.42
+  - day: 483
+    kind: contribution
+    amount: 147545.42
+  profile_changes: []
+- client_id: C014
+  risk_score: 1
+  horizon_years: 14.0
+  initial_cash: 9611630.34
+  liquidity_reserve: 0.04
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 147225.29
+  - day: 42
+    kind: contribution
+    amount: 147225.29
+  - day: 63
+    kind: contribution
+    amount: 147225.29
+  - day: 84
+    kind: contribution
+    amount: 147225.29
+  - day: 105
+    kind: contribution
+    amount: 147225.29
+  - day: 126
+    kind: contribution
+    amount: 147225.29
+  - day: 147
+    kind: contribution
+    amount: 147225.29
+  - day: 168
+    kind: contribution
+    amount: 147225.29
+  - day: 189
+    kind: contribution
+    amount: 147225.29
+  - day: 210
+    kind: contribution
+    amount: 147225.29
+  - day: 231
+    kind: contribution
+    amount: 147225.29
+  - day: 252
+    kind: contribution
+    amount: 147225.29
+  - day: 273
+    kind: contribution
+    amount: 147225.29
+  - day: 294
+    kind: contribution
+    amount: 147225.29
+  - day: 315
+    kind: contribution
+    amount: 147225.29
+  - day: 336
+    kind: contribution
+    amount: 147225.29
+  - day: 357
+    kind: contribution
+    amount: 147225.29
+  - day: 378
+    kind: contribution
+    amount: 147225.29
+  - day: 399
+    kind: contribution
+    amount: 147225.29
+  - day: 420
+    kind: contribution
+    amount: 147225.29
+  - day: 441
+    kind: contribution
+    amount: 147225.29
+  - day: 462
+    kind: contribution
+    amount: 147225.29
+  - day: 483
+    kind: contribution
+    amount: 147225.29
+  profile_changes: []
+- client_id: C015
+  risk_score: 3
+  horizon_years: 15.0
+  initial_cash: 27327478.57
+  liquidity_reserve: 0.029
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 507022.46
+  - day: 42
+    kind: contribution
+    amount: 507022.46
+  - day: 63
+    kind: contribution
+    amount: 507022.46
+  - day: 84
+    kind: contribution
+    amount: 507022.46
+  - day: 105
+    kind: contribution
+    amount: 507022.46
+  - day: 126
+    kind: contribution
+    amount: 507022.46
+  - day: 147
+    kind: contribution
+    amount: 507022.46
+  - day: 168
+    kind: contribution
+    amount: 507022.46
+  - day: 189
+    kind: contribution
+    amount: 507022.46
+  - day: 210
+    kind: contribution
+    amount: 507022.46
+  - day: 231
+    kind: contribution
+    amount: 507022.46
+  - day: 252
+    kind: contribution
+    amount: 507022.46
+  - day: 273
+    kind: contribution
+    amount: 507022.46
+  - day: 294
+    kind: contribution
+    amount: 507022.46
+  - day: 315
+    kind: contribution
+    amount: 507022.46
+  - day: 336
+    kind: contribution
+    amount: 507022.46
+  - day: 357
+    kind: contribution
+    amount: 507022.46
+  - day: 378
+    kind: contribution
+    amount: 507022.46
+  - day: 399
+    kind: contribution
+    amount: 507022.46
+  - day: 420
+    kind: contribution
+    amount: 507022.46
+  - day: 441
+    kind: contribution
+    amount: 507022.46
+  - day: 462
+    kind: contribution
+    amount: 507022.46
+  - day: 483
+    kind: contribution
+    amount: 507022.46
+  profile_changes: []
+- client_id: C016
+  risk_score: 3
+  horizon_years: 1.0
+  initial_cash: 3385713.17
+  liquidity_reserve: 0.041
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 116
+    kind: withdrawal
+    pct: 0.148
+  profile_changes: []
+- client_id: C017
+  risk_score: 4
+  horizon_years: 17.0
+  initial_cash: 1178541.6
+  liquidity_reserve: 0.07
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GSEC_SHORT
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 247
+    kind: withdrawal
+    pct: 0.297
+  profile_changes: []
+- client_id: C018
+  risk_score: 4
+  horizon_years: 13.0
+  initial_cash: 2784763.34
+  liquidity_reserve: 0.03
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 15246.86
+  - day: 42
+    kind: contribution
+    amount: 15246.86
+  - day: 63
+    kind: contribution
+    amount: 15246.86
+  - day: 84
+    kind: contribution
+    amount: 15246.86
+  - day: 105
+    kind: contribution
+    amount: 15246.86
+  - day: 126
+    kind: contribution
+    amount: 15246.86
+  - day: 147
+    kind: contribution
+    amount: 15246.86
+  - day: 168
+    kind: contribution
+    amount: 15246.86
+  - day: 189
+    kind: contribution
+    amount: 15246.86
+  - day: 210
+    kind: contribution
+    amount: 15246.86
+  - day: 221
+    kind: withdrawal
+    pct: 0.286
+  - day: 231
+    kind: contribution
+    amount: 15246.86
+  - day: 252
+    kind: contribution
+    amount: 15246.86
+  - day: 273
+    kind: contribution
+    amount: 15246.86
+  - day: 294
+    kind: contribution
+    amount: 15246.86
+  - day: 315
+    kind: contribution
+    amount: 15246.86
+  - day: 336
+    kind: contribution
+    amount: 15246.86
+  - day: 357
+    kind: contribution
+    amount: 15246.86
+  - day: 378
+    kind: contribution
+    amount: 15246.86
+  - day: 399
+    kind: contribution
+    amount: 15246.86
+  - day: 420
+    kind: contribution
+    amount: 15246.86
+  - day: 441
+    kind: contribution
+    amount: 15246.86
+  - day: 462
+    kind: contribution
+    amount: 15246.86
+  - day: 483
+    kind: contribution
+    amount: 15246.86
+  profile_changes: []
+- client_id: C019
+  risk_score: 1
+  horizon_years: 2.0
+  initial_cash: 3589330.87
+  liquidity_reserve: 0.088
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - CORP_HY
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 67774.77
+  - day: 42
+    kind: contribution
+    amount: 67774.77
+  - day: 63
+    kind: contribution
+    amount: 67774.77
+  - day: 84
+    kind: contribution
+    amount: 67774.77
+  - day: 105
+    kind: contribution
+    amount: 67774.77
+  - day: 126
+    kind: contribution
+    amount: 67774.77
+  - day: 147
+    kind: contribution
+    amount: 67774.77
+  - day: 168
+    kind: contribution
+    amount: 67774.77
+  - day: 189
+    kind: contribution
+    amount: 67774.77
+  - day: 210
+    kind: contribution
+    amount: 67774.77
+  - day: 231
+    kind: contribution
+    amount: 67774.77
+  - day: 252
+    kind: contribution
+    amount: 67774.77
+  - day: 273
+    kind: contribution
+    amount: 67774.77
+  - day: 294
+    kind: contribution
+    amount: 67774.77
+  - day: 315
+    kind: contribution
+    amount: 67774.77
+  - day: 336
+    kind: contribution
+    amount: 67774.77
+  - day: 357
+    kind: contribution
+    amount: 67774.77
+  - day: 378
+    kind: contribution
+    amount: 67774.77
+  - day: 399
+    kind: contribution
+    amount: 67774.77
+  - day: 420
+    kind: contribution
+    amount: 67774.77
+  - day: 441
+    kind: contribution
+    amount: 67774.77
+  - day: 462
+    kind: contribution
+    amount: 67774.77
+  - day: 483
+    kind: contribution
+    amount: 67774.77
+  profile_changes: []
+- client_id: C020
+  risk_score: 1
+  horizon_years: 12.0
+  initial_cash: 2355387.01
+  liquidity_reserve: 0.078
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows: []
+  profile_changes: []
+- client_id: C021
+  risk_score: 1
+  horizon_years: 19.0
+  initial_cash: 3339698.55
+  liquidity_reserve: 0.065
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GSEC_LONG
+  - GSEC_SHORT
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 32413.31
+  - day: 42
+    kind: contribution
+    amount: 32413.31
+  - day: 63
+    kind: contribution
+    amount: 32413.31
+  - day: 84
+    kind: contribution
+    amount: 32413.31
+  - day: 105
+    kind: contribution
+    amount: 32413.31
+  - day: 126
+    kind: contribution
+    amount: 32413.31
+  - day: 147
+    kind: contribution
+    amount: 32413.31
+  - day: 168
+    kind: contribution
+    amount: 32413.31
+  - day: 189
+    kind: contribution
+    amount: 32413.31
+  - day: 210
+    kind: contribution
+    amount: 32413.31
+  - day: 231
+    kind: contribution
+    amount: 32413.31
+  - day: 252
+    kind: contribution
+    amount: 32413.31
+  - day: 273
+    kind: contribution
+    amount: 32413.31
+  - day: 294
+    kind: contribution
+    amount: 32413.31
+  - day: 315
+    kind: contribution
+    amount: 32413.31
+  - day: 336
+    kind: contribution
+    amount: 32413.31
+  - day: 357
+    kind: contribution
+    amount: 32413.31
+  - day: 378
+    kind: contribution
+    amount: 32413.31
+  - day: 399
+    kind: contribution
+    amount: 32413.31
+  - day: 420
+    kind: contribution
+    amount: 32413.31
+  - day: 441
+    kind: contribution
+    amount: 32413.31
+  - day: 462
+    kind: contribution
+    amount: 32413.31
+  - day: 483
+    kind: contribution
+    amount: 32413.31
+  profile_changes: []
+- client_id: C022
+  risk_score: 4
+  horizon_years: 9.0
+  initial_cash: 2599524.95
+  liquidity_reserve: 0.062
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows: []
+  profile_changes:
+  - day: 368
+    updates:
+      risk_score: 3
+      max_asset_risk: 3
+      max_asset_weight: 0.3
+      class_caps:
+        equity: 0.6
+        corp_bond: 0.5
+        commodity: 0.15
+        govt_bond: 1.0
+        cash: 1.0
+      max_drawdown: 0.15
+- client_id: C023
+  risk_score: 5
+  horizon_years: 20.0
+  initial_cash: 675148.37
+  liquidity_reserve: 0.085
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GOLD
+  - GSEC_LONG
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 7802.16
+  - day: 42
+    kind: contribution
+    amount: 7802.16
+  - day: 63
+    kind: contribution
+    amount: 7802.16
+  - day: 84
+    kind: contribution
+    amount: 7802.16
+  - day: 105
+    kind: contribution
+    amount: 7802.16
+  - day: 126
+    kind: contribution
+    amount: 7802.16
+  - day: 147
+    kind: contribution
+    amount: 7802.16
+  - day: 168
+    kind: contribution
+    amount: 7802.16
+  - day: 189
+    kind: contribution
+    amount: 7802.16
+  - day: 210
+    kind: contribution
+    amount: 7802.16
+  - day: 231
+    kind: contribution
+    amount: 7802.16
+  - day: 252
+    kind: contribution
+    amount: 7802.16
+  - day: 273
+    kind: contribution
+    amount: 7802.16
+  - day: 294
+    kind: contribution
+    amount: 7802.16
+  - day: 315
+    kind: contribution
+    amount: 7802.16
+  - day: 336
+    kind: contribution
+    amount: 7802.16
+  - day: 357
+    kind: contribution
+    amount: 7802.16
+  - day: 378
+    kind: contribution
+    amount: 7802.16
+  - day: 399
+    kind: contribution
+    amount: 7802.16
+  - day: 420
+    kind: contribution
+    amount: 7802.16
+  - day: 436
+    kind: withdrawal
+    pct: 0.067
+  - day: 441
+    kind: contribution
+    amount: 7802.16
+  - day: 462
+    kind: contribution
+    amount: 7802.16
+  - day: 483
+    kind: contribution
+    amount: 7802.16
+  profile_changes: []
+- client_id: C024
+  risk_score: 4
+  horizon_years: 5.0
+  initial_cash: 3547792.02
+  liquidity_reserve: 0.084
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - EQ_MID
+  - GSEC_LONG
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 25251.12
+  - day: 42
+    kind: contribution
+    amount: 25251.12
+  - day: 63
+    kind: contribution
+    amount: 25251.12
+  - day: 84
+    kind: contribution
+    amount: 25251.12
+  - day: 105
+    kind: contribution
+    amount: 25251.12
+  - day: 126
+    kind: contribution
+    amount: 25251.12
+  - day: 147
+    kind: contribution
+    amount: 25251.12
+  - day: 168
+    kind: contribution
+    amount: 25251.12
+  - day: 189
+    kind: contribution
+    amount: 25251.12
+  - day: 210
+    kind: contribution
+    amount: 25251.12
+  - day: 231
+    kind: contribution
+    amount: 25251.12
+  - day: 252
+    kind: contribution
+    amount: 25251.12
+  - day: 273
+    kind: contribution
+    amount: 25251.12
+  - day: 294
+    kind: contribution
+    amount: 25251.12
+  - day: 315
+    kind: contribution
+    amount: 25251.12
+  - day: 336
+    kind: contribution
+    amount: 25251.12
+  - day: 357
+    kind: contribution
+    amount: 25251.12
+  - day: 378
+    kind: contribution
+    amount: 25251.12
+  - day: 399
+    kind: contribution
+    amount: 25251.12
+  - day: 420
+    kind: contribution
+    amount: 25251.12
+  - day: 441
+    kind: contribution
+    amount: 25251.12
+  - day: 462
+    kind: contribution
+    amount: 25251.12
+  - day: 483
+    kind: contribution
+    amount: 25251.12
+  profile_changes: []
+- client_id: C025
+  risk_score: 1
+  horizon_years: 11.0
+  initial_cash: 3428266.74
+  liquidity_reserve: 0.064
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 40004.28
+  - day: 42
+    kind: contribution
+    amount: 40004.28
+  - day: 63
+    kind: contribution
+    amount: 40004.28
+  - day: 84
+    kind: contribution
+    amount: 40004.28
+  - day: 105
+    kind: contribution
+    amount: 40004.28
+  - day: 126
+    kind: contribution
+    amount: 40004.28
+  - day: 147
+    kind: contribution
+    amount: 40004.28
+  - day: 168
+    kind: contribution
+    amount: 40004.28
+  - day: 189
+    kind: contribution
+    amount: 40004.28
+  - day: 210
+    kind: contribution
+    amount: 40004.28
+  - day: 231
+    kind: contribution
+    amount: 40004.28
+  - day: 252
+    kind: contribution
+    amount: 40004.28
+  - day: 273
+    kind: contribution
+    amount: 40004.28
+  - day: 294
+    kind: contribution
+    amount: 40004.28
+  - day: 315
+    kind: contribution
+    amount: 40004.28
+  - day: 336
+    kind: contribution
+    amount: 40004.28
+  - day: 357
+    kind: contribution
+    amount: 40004.28
+  - day: 378
+    kind: contribution
+    amount: 40004.28
+  - day: 399
+    kind: contribution
+    amount: 40004.28
+  - day: 420
+    kind: contribution
+    amount: 40004.28
+  - day: 441
+    kind: contribution
+    amount: 40004.28
+  - day: 462
+    kind: contribution
+    amount: 40004.28
+  - day: 483
+    kind: contribution
+    amount: 40004.28
+  profile_changes: []
+- client_id: C026
+  risk_score: 2
+  horizon_years: 1.0
+  initial_cash: 3198708.21
+  liquidity_reserve: 0.053
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - EQ_MID
+  - GSEC_SHORT
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 44442.26
+  - day: 42
+    kind: contribution
+    amount: 44442.26
+  - day: 63
+    kind: contribution
+    amount: 44442.26
+  - day: 84
+    kind: contribution
+    amount: 44442.26
+  - day: 105
+    kind: contribution
+    amount: 44442.26
+  - day: 126
+    kind: contribution
+    amount: 44442.26
+  - day: 147
+    kind: contribution
+    amount: 44442.26
+  - day: 168
+    kind: contribution
+    amount: 44442.26
+  - day: 189
+    kind: contribution
+    amount: 44442.26
+  - day: 210
+    kind: contribution
+    amount: 44442.26
+  - day: 231
+    kind: contribution
+    amount: 44442.26
+  - day: 252
+    kind: contribution
+    amount: 44442.26
+  - day: 273
+    kind: contribution
+    amount: 44442.26
+  - day: 294
+    kind: contribution
+    amount: 44442.26
+  - day: 315
+    kind: contribution
+    amount: 44442.26
+  - day: 336
+    kind: contribution
+    amount: 44442.26
+  - day: 357
+    kind: contribution
+    amount: 44442.26
+  - day: 378
+    kind: contribution
+    amount: 44442.26
+  - day: 399
+    kind: contribution
+    amount: 44442.26
+  - day: 420
+    kind: contribution
+    amount: 44442.26
+  - day: 441
+    kind: contribution
+    amount: 44442.26
+  - day: 462
+    kind: contribution
+    amount: 44442.26
+  - day: 483
+    kind: contribution
+    amount: 44442.26
+  profile_changes: []
+- client_id: C027
+  risk_score: 1
+  horizon_years: 12.0
+  initial_cash: 2277415.5
+  liquidity_reserve: 0.073
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - EQ_MID
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 23150.58
+  - day: 42
+    kind: contribution
+    amount: 23150.58
+  - day: 63
+    kind: contribution
+    amount: 23150.58
+  - day: 84
+    kind: contribution
+    amount: 23150.58
+  - day: 105
+    kind: contribution
+    amount: 23150.58
+  - day: 126
+    kind: contribution
+    amount: 23150.58
+  - day: 147
+    kind: contribution
+    amount: 23150.58
+  - day: 168
+    kind: contribution
+    amount: 23150.58
+  - day: 189
+    kind: contribution
+    amount: 23150.58
+  - day: 210
+    kind: contribution
+    amount: 23150.58
+  - day: 231
+    kind: contribution
+    amount: 23150.58
+  - day: 252
+    kind: contribution
+    amount: 23150.58
+  - day: 273
+    kind: contribution
+    amount: 23150.58
+  - day: 294
+    kind: contribution
+    amount: 23150.58
+  - day: 315
+    kind: contribution
+    amount: 23150.58
+  - day: 336
+    kind: contribution
+    amount: 23150.58
+  - day: 357
+    kind: contribution
+    amount: 23150.58
+  - day: 378
+    kind: contribution
+    amount: 23150.58
+  - day: 399
+    kind: contribution
+    amount: 23150.58
+  - day: 420
+    kind: contribution
+    amount: 23150.58
+  - day: 441
+    kind: contribution
+    amount: 23150.58
+  - day: 462
+    kind: contribution
+    amount: 23150.58
+  - day: 483
+    kind: contribution
+    amount: 23150.58
+  profile_changes: []
+- client_id: C028
+  risk_score: 2
+  horizon_years: 9.0
+  initial_cash: 17071842.34
+  liquidity_reserve: 0.067
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows: []
+  profile_changes: []
+- client_id: C029
+  risk_score: 5
+  horizon_years: 20.0
+  initial_cash: 1187437.89
+  liquidity_reserve: 0.034
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 19915.17
+  - day: 42
+    kind: contribution
+    amount: 19915.17
+  - day: 63
+    kind: contribution
+    amount: 19915.17
+  - day: 84
+    kind: contribution
+    amount: 19915.17
+  - day: 105
+    kind: contribution
+    amount: 19915.17
+  - day: 126
+    kind: contribution
+    amount: 19915.17
+  - day: 147
+    kind: contribution
+    amount: 19915.17
+  - day: 168
+    kind: contribution
+    amount: 19915.17
+  - day: 189
+    kind: contribution
+    amount: 19915.17
+  - day: 210
+    kind: contribution
+    amount: 19915.17
+  - day: 231
+    kind: contribution
+    amount: 19915.17
+  - day: 252
+    kind: contribution
+    amount: 19915.17
+  - day: 273
+    kind: contribution
+    amount: 19915.17
+  - day: 294
+    kind: contribution
+    amount: 19915.17
+  - day: 315
+    kind: contribution
+    amount: 19915.17
+  - day: 336
+    kind: contribution
+    amount: 19915.17
+  - day: 357
+    kind: contribution
+    amount: 19915.17
+  - day: 378
+    kind: contribution
+    amount: 19915.17
+  - day: 399
+    kind: contribution
+    amount: 19915.17
+  - day: 420
+    kind: contribution
+    amount: 19915.17
+  - day: 441
+    kind: contribution
+    amount: 19915.17
+  - day: 462
+    kind: contribution
+    amount: 19915.17
+  - day: 483
+    kind: contribution
+    amount: 19915.17
+  profile_changes: []
+- client_id: C030
+  risk_score: 5
+  horizon_years: 8.0
+  initial_cash: 4808261.83
+  liquidity_reserve: 0.035
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 431
+    kind: withdrawal
+    pct: 0.074
+  profile_changes:
+  - day: 200
+    updates:
+      risk_score: 4
+      max_asset_risk: 4
+      max_asset_weight: 0.35
+      class_caps:
+        equity: 0.75
+        corp_bond: 0.5
+        commodity: 0.15
+        govt_bond: 1.0
+        cash: 1.0
+      max_drawdown: 0.25
+- client_id: C031
+  risk_score: 3
+  horizon_years: 15.0
+  initial_cash: 675467.6
+  liquidity_reserve: 0.091
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 8648.02
+  - day: 42
+    kind: contribution
+    amount: 8648.02
+  - day: 63
+    kind: contribution
+    amount: 8648.02
+  - day: 84
+    kind: contribution
+    amount: 8648.02
+  - day: 105
+    kind: contribution
+    amount: 8648.02
+  - day: 126
+    kind: contribution
+    amount: 8648.02
+  - day: 147
+    kind: contribution
+    amount: 8648.02
+  - day: 168
+    kind: contribution
+    amount: 8648.02
+  - day: 189
+    kind: contribution
+    amount: 8648.02
+  - day: 210
+    kind: contribution
+    amount: 8648.02
+  - day: 231
+    kind: contribution
+    amount: 8648.02
+  - day: 252
+    kind: contribution
+    amount: 8648.02
+  - day: 273
+    kind: contribution
+    amount: 8648.02
+  - day: 294
+    kind: contribution
+    amount: 8648.02
+  - day: 315
+    kind: contribution
+    amount: 8648.02
+  - day: 336
+    kind: contribution
+    amount: 8648.02
+  - day: 357
+    kind: contribution
+    amount: 8648.02
+  - day: 378
+    kind: contribution
+    amount: 8648.02
+  - day: 399
+    kind: contribution
+    amount: 8648.02
+  - day: 420
+    kind: contribution
+    amount: 8648.02
+  - day: 441
+    kind: contribution
+    amount: 8648.02
+  - day: 462
+    kind: contribution
+    amount: 8648.02
+  - day: 483
+    kind: contribution
+    amount: 8648.02
+  profile_changes: []
+- client_id: C032
+  risk_score: 1
+  horizon_years: 5.0
+  initial_cash: 7337456.61
+  liquidity_reserve: 0.09
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows: []
+  profile_changes: []
+- client_id: C033
+  risk_score: 4
+  horizon_years: 5.0
+  initial_cash: 6370350.99
+  liquidity_reserve: 0.054
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 66265.1
+  - day: 42
+    kind: contribution
+    amount: 66265.1
+  - day: 63
+    kind: contribution
+    amount: 66265.1
+  - day: 84
+    kind: contribution
+    amount: 66265.1
+  - day: 105
+    kind: contribution
+    amount: 66265.1
+  - day: 126
+    kind: contribution
+    amount: 66265.1
+  - day: 147
+    kind: contribution
+    amount: 66265.1
+  - day: 168
+    kind: contribution
+    amount: 66265.1
+  - day: 189
+    kind: contribution
+    amount: 66265.1
+  - day: 210
+    kind: contribution
+    amount: 66265.1
+  - day: 231
+    kind: contribution
+    amount: 66265.1
+  - day: 252
+    kind: contribution
+    amount: 66265.1
+  - day: 273
+    kind: contribution
+    amount: 66265.1
+  - day: 294
+    kind: contribution
+    amount: 66265.1
+  - day: 315
+    kind: contribution
+    amount: 66265.1
+  - day: 336
+    kind: contribution
+    amount: 66265.1
+  - day: 357
+    kind: contribution
+    amount: 66265.1
+  - day: 378
+    kind: contribution
+    amount: 66265.1
+  - day: 399
+    kind: contribution
+    amount: 66265.1
+  - day: 420
+    kind: contribution
+    amount: 66265.1
+  - day: 441
+    kind: contribution
+    amount: 66265.1
+  - day: 462
+    kind: contribution
+    amount: 66265.1
+  - day: 483
+    kind: contribution
+    amount: 66265.1
+  profile_changes: []
+- client_id: C034
+  risk_score: 2
+  horizon_years: 3.0
+  initial_cash: 6969238.24
+  liquidity_reserve: 0.074
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows:
+  - day: 250
+    kind: withdrawal
+    pct: 0.168
+  profile_changes: []
+- client_id: C035
+  risk_score: 2
+  horizon_years: 1.0
+  initial_cash: 3161190.45
+  liquidity_reserve: 0.068
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows: []
+  profile_changes: []
+- client_id: C036
+  risk_score: 4
+  horizon_years: 18.0
+  initial_cash: 3701812.21
+  liquidity_reserve: 0.049
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - EQ_SMALL
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows: []
+  profile_changes: []
+- client_id: C037
+  risk_score: 5
+  horizon_years: 5.0
+  initial_cash: 4287845.31
+  liquidity_reserve: 0.037
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 491
+    kind: full_redemption
+  profile_changes: []
+- client_id: C038
+  risk_score: 3
+  horizon_years: 10.0
+  initial_cash: 11583690.0
+  liquidity_reserve: 0.053
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 212240.86
+  - day: 42
+    kind: contribution
+    amount: 212240.86
+  - day: 63
+    kind: contribution
+    amount: 212240.86
+  - day: 84
+    kind: contribution
+    amount: 212240.86
+  - day: 105
+    kind: contribution
+    amount: 212240.86
+  - day: 126
+    kind: contribution
+    amount: 212240.86
+  - day: 147
+    kind: contribution
+    amount: 212240.86
+  - day: 168
+    kind: contribution
+    amount: 212240.86
+  - day: 189
+    kind: contribution
+    amount: 212240.86
+  - day: 210
+    kind: contribution
+    amount: 212240.86
+  - day: 231
+    kind: contribution
+    amount: 212240.86
+  - day: 252
+    kind: contribution
+    amount: 212240.86
+  - day: 273
+    kind: contribution
+    amount: 212240.86
+  - day: 294
+    kind: contribution
+    amount: 212240.86
+  - day: 315
+    kind: contribution
+    amount: 212240.86
+  - day: 336
+    kind: contribution
+    amount: 212240.86
+  - day: 357
+    kind: contribution
+    amount: 212240.86
+  - day: 378
+    kind: contribution
+    amount: 212240.86
+  - day: 399
+    kind: contribution
+    amount: 212240.86
+  - day: 420
+    kind: contribution
+    amount: 212240.86
+  - day: 441
+    kind: contribution
+    amount: 212240.86
+  - day: 462
+    kind: contribution
+    amount: 212240.86
+  - day: 483
+    kind: contribution
+    amount: 212240.86
+  profile_changes: []
+- client_id: C039
+  risk_score: 5
+  horizon_years: 20.0
+  initial_cash: 2523181.78
+  liquidity_reserve: 0.084
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GSEC_LONG
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 35662.71
+  - day: 42
+    kind: contribution
+    amount: 35662.71
+  - day: 63
+    kind: contribution
+    amount: 35662.71
+  - day: 84
+    kind: contribution
+    amount: 35662.71
+  - day: 105
+    kind: contribution
+    amount: 35662.71
+  - day: 126
+    kind: contribution
+    amount: 35662.71
+  - day: 147
+    kind: contribution
+    amount: 35662.71
+  - day: 168
+    kind: contribution
+    amount: 35662.71
+  - day: 189
+    kind: contribution
+    amount: 35662.71
+  - day: 205
+    kind: withdrawal
+    pct: 0.164
+  - day: 210
+    kind: contribution
+    amount: 35662.71
+  - day: 231
+    kind: contribution
+    amount: 35662.71
+  - day: 252
+    kind: contribution
+    amount: 35662.71
+  - day: 273
+    kind: contribution
+    amount: 35662.71
+  - day: 294
+    kind: contribution
+    amount: 35662.71
+  - day: 315
+    kind: contribution
+    amount: 35662.71
+  - day: 336
+    kind: contribution
+    amount: 35662.71
+  - day: 357
+    kind: contribution
+    amount: 35662.71
+  - day: 378
+    kind: contribution
+    amount: 35662.71
+  - day: 399
+    kind: contribution
+    amount: 35662.71
+  - day: 420
+    kind: contribution
+    amount: 35662.71
+  - day: 441
+    kind: contribution
+    amount: 35662.71
+  - day: 462
+    kind: contribution
+    amount: 35662.71
+  - day: 483
+    kind: contribution
+    amount: 35662.71
+  profile_changes: []
+- client_id: C040
+  risk_score: 2
+  horizon_years: 7.0
+  initial_cash: 8420340.78
+  liquidity_reserve: 0.028
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.35
+    corp_bond: 0.5
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - CORP_HY
+  - GSEC_LONG
+  max_asset_risk: 2
+  max_drawdown: 0.1
+  cashflows:
+  - day: 429
+    kind: full_redemption
+  profile_changes: []
+- client_id: C041
+  risk_score: 3
+  horizon_years: 11.0
+  initial_cash: 770540.44
+  liquidity_reserve: 0.02
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - CORP_HY
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows: []
+  profile_changes: []
+- client_id: C042
+  risk_score: 4
+  horizon_years: 4.0
+  initial_cash: 1568614.3
+  liquidity_reserve: 0.096
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - GSEC_SHORT
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows: []
+  profile_changes: []
+- client_id: C043
+  risk_score: 5
+  horizon_years: 14.0
+  initial_cash: 1623510.99
+  liquidity_reserve: 0.091
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows: []
+  profile_changes: []
+- client_id: C044
+  risk_score: 1
+  horizon_years: 2.0
+  initial_cash: 985346.67
+  liquidity_reserve: 0.071
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - CORP_HY
+  - EQ_LARGE
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 11109.26
+  - day: 42
+    kind: contribution
+    amount: 11109.26
+  - day: 63
+    kind: contribution
+    amount: 11109.26
+  - day: 84
+    kind: contribution
+    amount: 11109.26
+  - day: 105
+    kind: contribution
+    amount: 11109.26
+  - day: 126
+    kind: contribution
+    amount: 11109.26
+  - day: 147
+    kind: contribution
+    amount: 11109.26
+  - day: 168
+    kind: contribution
+    amount: 11109.26
+  - day: 189
+    kind: contribution
+    amount: 11109.26
+  - day: 210
+    kind: contribution
+    amount: 11109.26
+  - day: 231
+    kind: contribution
+    amount: 11109.26
+  - day: 252
+    kind: contribution
+    amount: 11109.26
+  - day: 273
+    kind: contribution
+    amount: 11109.26
+  - day: 294
+    kind: contribution
+    amount: 11109.26
+  - day: 315
+    kind: contribution
+    amount: 11109.26
+  - day: 336
+    kind: contribution
+    amount: 11109.26
+  - day: 357
+    kind: contribution
+    amount: 11109.26
+  - day: 378
+    kind: contribution
+    amount: 11109.26
+  - day: 399
+    kind: contribution
+    amount: 11109.26
+  - day: 420
+    kind: contribution
+    amount: 11109.26
+  - day: 441
+    kind: contribution
+    amount: 11109.26
+  - day: 462
+    kind: contribution
+    amount: 11109.26
+  - day: 483
+    kind: contribution
+    amount: 11109.26
+  profile_changes: []
+- client_id: C045
+  risk_score: 4
+  horizon_years: 15.0
+  initial_cash: 245121.19
+  liquidity_reserve: 0.08
+  max_asset_weight: 0.35
+  class_caps:
+    equity: 0.75
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 4
+  max_drawdown: 0.25
+  cashflows: []
+  profile_changes: []
+- client_id: C046
+  risk_score: 1
+  horizon_years: 3.0
+  initial_cash: 1701858.96
+  liquidity_reserve: 0.048
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted:
+  - EQ_INTL
+  - EQ_SMALL
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 186
+    kind: withdrawal
+    pct: 0.209
+  profile_changes: []
+- client_id: C047
+  risk_score: 5
+  horizon_years: 6.0
+  initial_cash: 770835.0
+  liquidity_reserve: 0.069
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 11263.46
+  - day: 42
+    kind: contribution
+    amount: 11263.46
+  - day: 63
+    kind: contribution
+    amount: 11263.46
+  - day: 84
+    kind: contribution
+    amount: 11263.46
+  - day: 105
+    kind: contribution
+    amount: 11263.46
+  - day: 126
+    kind: contribution
+    amount: 11263.46
+  - day: 147
+    kind: contribution
+    amount: 11263.46
+  - day: 168
+    kind: contribution
+    amount: 11263.46
+  - day: 189
+    kind: contribution
+    amount: 11263.46
+  - day: 198
+    kind: withdrawal
+    pct: 0.207
+  - day: 210
+    kind: contribution
+    amount: 11263.46
+  - day: 231
+    kind: contribution
+    amount: 11263.46
+  - day: 252
+    kind: contribution
+    amount: 11263.46
+  - day: 273
+    kind: contribution
+    amount: 11263.46
+  - day: 294
+    kind: contribution
+    amount: 11263.46
+  - day: 315
+    kind: contribution
+    amount: 11263.46
+  - day: 336
+    kind: contribution
+    amount: 11263.46
+  - day: 357
+    kind: contribution
+    amount: 11263.46
+  - day: 378
+    kind: contribution
+    amount: 11263.46
+  - day: 399
+    kind: contribution
+    amount: 11263.46
+  - day: 420
+    kind: contribution
+    amount: 11263.46
+  - day: 441
+    kind: contribution
+    amount: 11263.46
+  - day: 462
+    kind: contribution
+    amount: 11263.46
+  - day: 483
+    kind: contribution
+    amount: 11263.46
+  profile_changes: []
+- client_id: C048
+  risk_score: 5
+  horizon_years: 16.0
+  initial_cash: 1402111.56
+  liquidity_reserve: 0.041
+  max_asset_weight: 0.4
+  class_caps:
+    equity: 0.9
+    corp_bond: 0.5
+    commodity: 0.2
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 5
+  max_drawdown: 0.35
+  cashflows: []
+  profile_changes: []
+- client_id: C049
+  risk_score: 3
+  horizon_years: 9.0
+  initial_cash: 1478712.91
+  liquidity_reserve: 0.035
+  max_asset_weight: 0.3
+  class_caps:
+    equity: 0.6
+    corp_bond: 0.5
+    commodity: 0.15
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 3
+  max_drawdown: 0.15
+  cashflows:
+  - day: 143
+    kind: withdrawal
+    pct: 0.294
+  profile_changes: []
+- client_id: C050
+  risk_score: 1
+  horizon_years: 7.0
+  initial_cash: 11517873.25
+  liquidity_reserve: 0.078
+  max_asset_weight: 0.5
+  class_caps:
+    equity: 0.15
+    corp_bond: 0.4
+    commodity: 0.1
+    govt_bond: 1.0
+    cash: 1.0
+  restricted: []
+  max_asset_risk: 1
+  max_drawdown: 0.05
+  cashflows:
+  - day: 21
+    kind: contribution
+    amount: 72947.52
+  - day: 42
+    kind: contribution
+    amount: 72947.52
+  - day: 63
+    kind: contribution
+    amount: 72947.52
+  - day: 84
+    kind: contribution
+    amount: 72947.52
+  - day: 105
+    kind: contribution
+    amount: 72947.52
+  - day: 126
+    kind: contribution
+    amount: 72947.52
+  - day: 147
+    kind: contribution
+    amount: 72947.52
+  - day: 168
+    kind: contribution
+    amount: 72947.52
+  - day: 189
+    kind: contribution
+    amount: 72947.52
+  - day: 210
+    kind: contribution
+    amount: 72947.52
+  - day: 231
+    kind: contribution
+    amount: 72947.52
+  - day: 252
+    kind: contribution
+    amount: 72947.52
+  - day: 273
+    kind: contribution
+    amount: 72947.52
+  - day: 294
+    kind: contribution
+    amount: 72947.52
+  - day: 315
+    kind: contribution
+    amount: 72947.52
+  - day: 336
+    kind: contribution
+    amount: 72947.52
+  - day: 357
+    kind: contribution
+    amount: 72947.52
+  - day: 378
+    kind: contribution
+    amount: 72947.52
+  - day: 399
+    kind: contribution
+    amount: 72947.52
+  - day: 420
+    kind: contribution
+    amount: 72947.52
+  - day: 441
+    kind: contribution
+    amount: 72947.52
+  - day: 462
+    kind: contribution
+    amount: 72947.52
+  - day: 483
+    kind: contribution
+    amount: 72947.52
+  profile_changes: []

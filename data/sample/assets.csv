@@ -1,0 +1,11 @@
+asset_id,asset_class,risk_rating
+EQ_LARGE,equity,3
+EQ_MID,equity,4
+EQ_SMALL,equity,5
+EQ_INTL,equity,4
+GSEC_SHORT,govt_bond,1
+GSEC_LONG,govt_bond,2
+CORP_AAA,corp_bond,2
+CORP_HY,corp_bond,4
+GOLD,commodity,3
+LIQUID,cash,1

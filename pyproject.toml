@@ -1,0 +1,46 @@
+[project]
+name = "yubi-apms"
+version = "1.0.0"
+description = "Autonomous Portfolio Management System: agents propose, a deterministic compliance gate disposes."
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.5.5",
+    "pyyaml==6.0.4",
+    "matplotlib==3.11.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.28",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "types-pyyaml==6.0.12.20261122",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/reporting/bench.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true

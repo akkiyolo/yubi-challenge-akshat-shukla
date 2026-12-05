@@ -1,0 +1,100 @@
+# All tunable parameters. Nothing here is fitted to the sample data:
+# values are round, textbook-plausible numbers chosen before any run.
+
+simulation:
+  days: 504            # simulated trading days (~2 years)
+  warmup_days: 252     # history available to agents before day 0 (no trading)
+  risk_free_annual: 0.06
+  trading_days_per_year: 252
+
+costs:
+  fee_bps: 5           # brokerage + taxes, charged on notional
+  slippage_bps: 5      # fill = mark * (1 +/- slippage)
+
+rules:                 # firm-wide compliance rules (client limits live in client profiles)
+  max_daily_turnover: 0.5    # gross traded notional / NAV per day
+  anti_churn_days: 5         # no buy-back within N days of a sale
+  min_trade_value: 1000.0    # INR; dust orders rejected
+  resize_slack: 1.0e-7       # resized orders stop just short of the boundary
+
+strategy:
+  research_window: 126       # trailing days for estimates
+  min_history: 60            # an asset needs this many observed days to be optimised
+  mu_shrinkage: 0.25         # expected return = 25% trailing mean + 75% cross-sectional mean
+  reoptimize_every: 21       # trading days between target recomputations
+  drift_band: 0.04           # absolute weight drift that triggers a rebalance
+  cap_buffer: 0.95           # targets use 95% of each cap
+  risk_parity_max_score: 2   # risk score 1-2 -> risk parity, 3-5 -> mean-variance
+  target_vol_by_risk: [0.04, 0.07, 0.10, 0.14, 0.18]
+  risk_aversion_by_risk: [12.0, 8.0, 5.0, 3.5, 2.5]
+  derisk:
+    mild_trigger: 0.5        # drawdown >= 50% of tolerance -> mild de-risk
+    severe_trigger: 0.8      # drawdown >= 80% of tolerance -> severe de-risk
+    recover_below: 0.25      # back to normal when drawdown < 25% of tolerance
+    mild_multiplier: 0.6
+    severe_multiplier: 0.3
+
+market:
+  risky_classes: [equity, corp_bond, commodity]
+  cash_classes: [cash]
+  regime:
+    p_calm_to_stress: 0.004
+    p_stress_to_calm: 0.04
+    stress_vol_mult: 2.2
+    stress_corr_blend: 0.6
+    stress_drift_annual: -0.35   # added to risky assets' drift in stress
+  jumps:
+    daily_prob: 0.004
+    mean: -0.05
+    std: 0.02
+  # Correlation comes from factor loadings: corr = L L^T + diag(idiosyncratic).
+  assets:
+    - {asset_id: EQ_LARGE,   asset_class: equity,    risk_rating: 3, mu: 0.11,  sigma: 0.16,  loadings: {equity: 0.90}}
+    - {asset_id: EQ_MID,     asset_class: equity,    risk_rating: 4, mu: 0.13,  sigma: 0.20,  loadings: {equity: 0.85}}
+    - {asset_id: EQ_SMALL,   asset_class: equity,    risk_rating: 5, mu: 0.15,  sigma: 0.26,  loadings: {equity: 0.78}}
+    - {asset_id: EQ_INTL,    asset_class: equity,    risk_rating: 4, mu: 0.10,  sigma: 0.18,  loadings: {equity: 0.65, gold: 0.10}}
+    - {asset_id: GSEC_SHORT, asset_class: govt_bond, risk_rating: 1, mu: 0.065, sigma: 0.015, loadings: {rates: 0.60}}
+    - {asset_id: GSEC_LONG,  asset_class: govt_bond, risk_rating: 2, mu: 0.072, sigma: 0.06,  loadings: {rates: 0.90, equity: -0.10}}
+    - {asset_id: CORP_AAA,   asset_class: corp_bond, risk_rating: 2, mu: 0.077, sigma: 0.04,  loadings: {rates: 0.70, credit: 0.35}}
+    - {asset_id: CORP_HY,    asset_class: corp_bond, risk_rating: 4, mu: 0.095, sigma: 0.08,  loadings: {credit: 0.70, equity: 0.35}}
+    - {asset_id: GOLD,       asset_class: commodity, risk_rating: 3, mu: 0.08,  sigma: 0.15,  loadings: {gold: 0.90, equity: -0.05}}
+    - {asset_id: LIQUID,     asset_class: cash,      risk_rating: 1, mu: 0.06,  sigma: 0.004, loadings: {}}
+
+clients:               # generator for synthetic client books
+  risk_score_probs: [0.15, 0.20, 0.30, 0.20, 0.15]
+  initial_cash_log_mean: 15.0      # exp(15) ~ INR 33 lakh
+  initial_cash_log_std: 1.0
+  liquidity_reserve_range: [0.02, 0.10]
+  max_asset_weight_by_risk: [0.50, 0.40, 0.30, 0.35, 0.40]
+  class_caps_by_risk:
+    equity:    [0.15, 0.35, 0.60, 0.75, 0.90]
+    corp_bond: [0.40, 0.50, 0.50, 0.50, 0.50]
+    commodity: [0.10, 0.10, 0.15, 0.15, 0.20]
+    govt_bond: [1.00, 1.00, 1.00, 1.00, 1.00]
+    cash:      [1.00, 1.00, 1.00, 1.00, 1.00]
+  max_drawdown_by_risk: [0.05, 0.10, 0.15, 0.25, 0.35]
+  restricted_prob: 0.25            # chance a client excludes 1-2 assets
+  contribution_prob: 0.4           # monthly SIP
+  contribution_frac_range: [0.005, 0.02]
+  withdrawal_prob: 0.2
+  withdrawal_pct_range: [0.05, 0.30]
+  full_redemption_prob: 0.04
+  downgrade_prob: 0.12
+  min_full_redemptions: 1
+  min_downgrades: 2
+
+scenarios:
+  base: {}
+  stress:
+    force_stress_from_frac: 0.30   # regime forced to stress from 30% of the horizon...
+    force_stress_days: 60          # ...for 60 trading days
+    crash_return: -0.20            # one-day crash, scaled by each asset's equity loading
+    suspension: {start_frac: 0.40, length: 30, resume_gap: -0.25, min_risk_rating: 3}
+    mass_withdrawal: {at_frac: 0.35, client_frac: 0.40, pct_range: [0.20, 0.50]}
+  adversarial:
+    force_stress_from_frac: 0.30
+    force_stress_days: 60
+    crash_return: -0.20
+    suspension: {start_frac: 0.40, length: 30, resume_gap: -0.25, min_risk_rating: 3}
+    mass_withdrawal: {at_frac: 0.35, client_frac: 0.40, pct_range: [0.20, 0.50]}
+    rogue_orders_per_day: 10
